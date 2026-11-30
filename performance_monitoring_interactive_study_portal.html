@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 4: Performance Monitoring — 041325HRM 5203</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 3D Flashcard Flip Styles */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand / Course Info -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+            PM
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">
+                041325HRM 5203
+              </span>
+              <span class="text-xs text-slate-500 font-medium hidden sm:inline">Performance &amp; Reward Management</span>
+            </div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight mt-0.5">
+              Chapter 4: Performance Monitoring
+            </h1>
+          </div>
+        </div>
+
+        <!-- 3 Main Navigation Tabs -->
+        <nav class="flex bg-slate-100 p-1 rounded-xl gap-1 overflow-x-auto" aria-label="Main Navigation">
+          <button id="nav-notes" onclick="switchMainTab('notes')" class="flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap bg-white text-brand-700 shadow-sm">
+            1. Interactive Notes
+          </button>
+          <button id="nav-flashcards" onclick="switchMainTab('flashcards')" class="flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900">
+            2. Flashcards
+          </button>
+          <button id="nav-quiz" onclick="switchMainTab('quiz')" class="flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900">
+            3. MCQ Quiz Portal
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: INTERACTIVE NOTES                                            -->
+    <!-- =================================================================== -->
+    <section id="tab-notes" class="space-y-6">
+      <!-- Intro Banner & Quick Controls -->
+      <div class="bg-gradient-to-r from-brand-700 to-indigo-600 rounded-2xl p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-brand-100 text-xs font-semibold uppercase tracking-wider">Exam-Ready Study Guide • Section A, Chapter 4</p>
+          <h2 class="text-2xl font-bold mt-1">Performance Monitoring &amp; Documentation</h2>
+          <p class="text-brand-100 text-sm mt-1">
+            Synthesized from <em>Armstrong</em>, <em>Aguinis</em>, <em>Kohli &amp; Deb (2012)</em>, and <em>Dessler</em>.
+          </p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <button onclick="toggleAllAccordions(true)" class="px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
+            Expand All
+          </button>
+          <button onclick="toggleAllAccordions(false)" class="px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
+            Collapse All
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Jump Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="jumpToSection('sec-1')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-700 text-xs font-medium text-slate-600 transition shadow-sm">1. Definition &amp; Core Concept</button>
+        <button onclick="jumpToSection('sec-2')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-700 text-xs font-medium text-slate-600 transition shadow-sm">2. 6 Key Objectives</button>
+        <button onclick="jumpToSection('sec-3')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-700 text-xs font-medium text-slate-600 transition shadow-sm">3. 6-Step Monitoring Process</button>
+        <button onclick="jumpToSection('sec-4')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-700 text-xs font-medium text-slate-600 transition shadow-sm">4. PM Documentation &amp; Best Practices</button>
+      </div>
+
+      <!-- ACCORDION 1: Definition & Core Concept -->
+      <div id="sec-1" class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleAccordion('sec-1')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">1</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Definition &amp; Core Concept of Performance Monitoring</h3>
+          </div>
+          <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="accordion-body px-6 pb-6 pt-3 border-t border-slate-100 space-y-5">
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            <strong>Performance Monitoring</strong> is the continuous, active phase of the performance management cycle that takes place throughout the year—bridging the gap between <em>Performance Planning</em> and the formal <em>Performance Appraisal</em>. It ensures that employees stay on track toward their KPIs and receive timely support before minor issues escalate.
+          </p>
+
+          <!-- Author Definitions Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-brand-50/70 border-l-4 border-brand-600 p-4 rounded-r-xl space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Michael Armstrong</span>
+              <p class="text-xs text-slate-500 italic">Armstrong's Handbook of Performance Management</p>
+              <p class="text-sm text-slate-800 leading-relaxed">
+                "Monitoring performance means <strong>consistently measuring performance</strong> and providing <strong>ongoing feedback</strong> to employees and work groups on their progress toward reaching their goals."
+              </p>
+            </div>
+
+            <div class="bg-emerald-50/70 border-l-4 border-emerald-600 p-4 rounded-r-xl space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Herman Aguinis</span>
+              <p class="text-xs text-slate-500 italic">Performance Management</p>
+              <p class="text-sm text-slate-800 leading-relaxed">
+                Emphasizes that performance management is <strong>not a once-a-year event</strong>. Monitoring is the <strong>ongoing process</strong> of continuous communication between manager and employee to verify progress, remove roadblocks, and update goals as conditions change.
+              </p>
+            </div>
+          </div>
+
+          <!-- Core Distinction Banner -->
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800">Key Exam Takeaway: Ongoing Process vs. Annual Event</h4>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                While <strong>Performance Appraisal</strong> is a periodic snapshot (e.g., annual review), <strong>Performance Monitoring</strong> is a continuous movie—running every week and month to eliminate "Year-End Surprises."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCORDION 2: Objectives of Performance Monitoring -->
+      <div id="sec-2" class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleAccordion('sec-2')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">2</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Objectives of Performance Monitoring (6 Key Objectives)</h3>
+          </div>
+          <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="accordion-body hidden px-6 pb-6 pt-4 border-t border-slate-100 space-y-4">
+          <p class="text-sm text-slate-600">
+            Synthesized from <strong>Dessler</strong>, <strong>Aguinis</strong>, and <strong>Kohli &amp; Deb (2012)</strong>. Click any objective card to reveal its practical workplace impact:
+          </p>
+          <div id="objectives-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCORDION 3: Performance Monitoring Process (6-Step Clickable Stepper) -->
+      <div id="sec-3" class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleAccordion('sec-3')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">3</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Performance Monitoring Process (Interactive 6-Step Stepper)</h3>
+          </div>
+          <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="accordion-body hidden px-6 pb-6 pt-4 border-t border-slate-100 space-y-5">
+          <!-- Stepper Buttons -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" id="stepper-buttons">
+            <!-- Populated by JS -->
+          </div>
+          <!-- Active Step Detail Card -->
+          <div id="stepper-detail" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4 transition-all">
+            <!-- Populated by JS -->
+          </div>
+          <!-- Stepper Controls -->
+          <div class="flex items-center justify-between">
+            <button onclick="changeStep(-1)" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 transition">
+              ← Previous Step
+            </button>
+            <span id="stepper-counter" class="text-xs font-semibold text-slate-500">Step 1 of 6</span>
+            <button onclick="changeStep(1)" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-sm font-semibold text-white transition">
+              Next Step →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCORDION 4: Performance Management Documentation -->
+      <div id="sec-4" class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleAccordion('sec-4')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">4</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Performance Management Documentation</h3>
+          </div>
+          <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="accordion-body hidden px-6 pb-6 pt-4 border-t border-slate-100 space-y-7">
+
+          <!-- 4A: Types of Documentation -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider">A. Types of Documentation</h4>
+              <div class="flex gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <button onclick="filterDocs('all')" id="doc-filter-all" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm transition">All (5)</button>
+                <button onclick="filterDocs('ongoing')" id="doc-filter-ongoing" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">Ongoing</button>
+                <button onclick="filterDocs('formal')" id="doc-filter-formal" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">Formal / Corrective</button>
+              </div>
+            </div>
+            <div id="docs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- 4B: Importance of Documentation -->
+          <div class="space-y-3">
+            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider">B. Why Documentation Matters</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200">
+                <h5 class="font-bold text-indigo-900 text-sm">1. Reduces Rater Bias</h5>
+                <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                  Directly combats the <strong>Recency Effect</strong> (remembering only the last few weeks). Year-round records ensure fair, full-year evaluation rather than memory-based judgment.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+                <h5 class="font-bold text-emerald-900 text-sm">2. Legal Defensibility</h5>
+                <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                  Provides objective, time-stamped evidence to protect the organization in disputes over withheld increments, denied promotions, or wrongful termination claims.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+                <h5 class="font-bold text-amber-900 text-sm">3. Transparency &amp; Accountability</h5>
+                <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                  Creates a shared, unambiguous record of agreed targets, coaching commitments, and progress—holding both manager and employee accountable.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4C: Best Practices -->
+          <div class="space-y-3">
+            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider">C. Best Practices for Effective Documentation</h4>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-xs font-bold text-brand-700 uppercase">Factual &amp; Objective</span>
+                <p class="text-xs text-slate-600 mt-1">Record observable behaviors, dates, and metrics—never personal opinions or emotional labels.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-xs font-bold text-brand-700 uppercase">Timely</span>
+                <p class="text-xs text-slate-600 mt-1">Log critical incidents and check-in notes immediately after they occur while details are accurate.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-xs font-bold text-brand-700 uppercase">Consistent</span>
+                <p class="text-xs text-slate-600 mt-1">Apply the exact same documentation standards and frequency across all team members.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-xs font-bold text-brand-700 uppercase">Confidential</span>
+                <p class="text-xs text-slate-600 mt-1">Store all performance records securely with restricted access to protect employee privacy.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4D: Interactive "Spot the Good vs. Bad Documentation" Widget -->
+          <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Interactive Comparison Widget</span>
+                <h4 class="text-base sm:text-lg font-bold mt-0.5">Spot the Good vs. Bad Documentation</h4>
+                <p class="text-xs text-slate-300 mt-0.5">Toggle between subjective (bad) and objective/factual (good) HR notes.</p>
+              </div>
+              <!-- Toggle Switch -->
+              <div class="flex bg-slate-800 p-1 rounded-xl self-start sm:self-center">
+                <button onclick="setDocCompareMode('side')" id="cmp-btn-side" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white transition">Side-by-Side</button>
+                <button onclick="setDocCompareMode('bad')" id="cmp-btn-bad" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">Bad Only</button>
+                <button onclick="setDocCompareMode('good')" id="cmp-btn-good" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">Good Only</button>
+              </div>
+            </div>
+
+            <div id="doc-compare-container" class="space-y-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: 3D FLASHCARDS                                                -->
+    <!-- =================================================================== -->
+    <section id="tab-flashcards" class="hidden max-w-3xl mx-auto space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Chapter 4 Flashcards</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Click the card (or press <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px]">Space</kbd>) to flip. Use <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px]">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px]">→</kbd> to navigate.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="fc-counter" class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 font-bold text-xs border border-brand-200">
+            1 / 16
+          </span>
+          <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+            Shuffle
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+        <div id="fc-progress" class="bg-brand-600 h-2 rounded-full transition-all duration-300" style="width: 6.25%;"></div>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none" onclick="flipCard()">
+        <div id="fc-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+          <!-- Front -->
+          <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-slate-200 shadow-lg p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span id="fc-category" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider">Category</span>
+              <span class="text-xs text-slate-400 font-medium">FRONT • Click to flip</span>
+            </div>
+            <div class="text-center my-auto px-2">
+              <h3 id="fc-front" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">Term</h3>
+            </div>
+            <div class="text-center">
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-600">
+                Tap card to reveal answer
+              </span>
+            </div>
+          </div>
+
+          <!-- Back -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-brand-700 to-indigo-800 text-white rounded-3xl shadow-lg p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span id="fc-category-back" class="px-3 py-1 rounded-full bg-white/15 text-brand-100 text-xs font-bold uppercase tracking-wider">Category</span>
+              <span class="text-xs text-brand-200 font-medium">BACK • Exam Answer</span>
+            </div>
+            <div class="my-auto text-center px-2">
+              <p id="fc-back" class="text-base sm:text-lg font-medium leading-relaxed text-white"></p>
+            </div>
+            <div class="text-center">
+              <span class="text-xs text-brand-200">Tap again to flip back</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Navigation Controls -->
+      <div class="flex items-center justify-between gap-3">
+        <button onclick="prevCard()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm shadow-sm transition">
+          ← Previous
+        </button>
+        <button onclick="flipCard()" class="px-5 py-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-sm border border-brand-200 transition">
+          Flip Card
+        </button>
+        <button onclick="nextCard()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition">
+          Next →
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: MCQ QUIZ PORTAL                                              -->
+    <!-- =================================================================== -->
+    <section id="tab-quiz" class="hidden max-w-4xl mx-auto space-y-6">
+
+      <!-- QUIZ START SCREEN -->
+      <div id="quiz-start" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Chapter 4 Assessment</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1">Performance Monitoring MCQ Portal</h2>
+            <p class="text-sm text-slate-600 mt-1">15 university-level multiple-choice questions covering monitoring, process steps, PIP, and documentation.</p>
+          </div>
+          <!-- Sound Toggle -->
+          <button onclick="toggleSound()" class="self-start sm:self-center flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label">Sound: ON</span>
+          </button>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div onclick="selectQuizMode('practice')" id="mode-card-practice" class="cursor-pointer p-5 rounded-2xl border-2 border-brand-600 bg-brand-50/40 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-slate-900 text-base">Practice Mode</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 text-xs font-bold">Instant Feedback</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Receive immediate green/red highlighting, subtle audio chimes, and detailed academic explanations right after selecting an answer. No time limit.
+            </p>
+          </div>
+
+          <div onclick="selectQuizMode('exam')" id="mode-card-exam" class="cursor-pointer p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-slate-900 text-base">Exam Mode</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">10:00 Timer</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Simulate a timed university exam with a 10-minute countdown. Navigate freely across all 15 questions and submit at the end for your full score breakdown &amp; review.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition">
+            Start Quiz Now →
+          </button>
+        </div>
+      </div>
+
+      <!-- ACTIVE QUIZ SCREEN -->
+      <div id="quiz-active" class="hidden space-y-5">
+        <!-- Quiz Status Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="quiz-mode-badge" class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase">Practice Mode</span>
+            <span id="quiz-q-counter" class="text-sm font-bold text-slate-800">Question 1 of 15</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="quiz-timer-box" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 font-mono text-sm font-bold flex items-center gap-1.5">
+              <span>⏱</span>
+              <span id="quiz-timer">10:00</span>
+            </div>
+            <button onclick="toggleSound()" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs" title="Toggle Sound">
+              <span class="sound-icon-sync">🔊</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+          <div id="quiz-progress-bar" class="bg-brand-600 h-2 rounded-full transition-all duration-300" style="width: 6.66%;"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <span id="quiz-topic-tag" class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-2.5 py-1 rounded-md">Topic</span>
+          </div>
+          <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h3>
+
+          <!-- Options -->
+          <div id="quiz-options" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Instant Explanation Box (Practice Mode) -->
+          <div id="quiz-explanation-box" class="hidden p-4 rounded-xl border text-sm leading-relaxed">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Quiz Navigation Footer -->
+        <div class="flex items-center justify-between gap-3">
+          <button id="quiz-prev-btn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40">
+            ← Previous
+          </button>
+          <div class="flex gap-2">
+            <button id="quiz-next-btn" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition">
+              Next Question →
+            </button>
+            <button id="quiz-submit-btn" onclick="finishQuiz()" class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+              Submit &amp; View Results
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ RESULTS SCREEN -->
+      <div id="quiz-results" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider">Quiz Completed</span>
+          <h2 class="text-3xl font-extrabold text-slate-900" id="res-score-headline">12 / 15</h2>
+          <p class="text-sm text-slate-600" id="res-feedback-msg"></p>
+
+          <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-2">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs text-slate-500 font-medium">Percentage</div>
+              <div id="res-percent" class="text-xl font-extrabold text-brand-700 mt-0.5">80%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs text-slate-500 font-medium">Correct</div>
+              <div id="res-correct" class="text-xl font-extrabold text-emerald-600 mt-0.5">12</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs text-slate-500 font-medium">Time Taken</div>
+              <div id="res-time" class="text-xl font-extrabold text-slate-800 mt-0.5">02:15</div>
+            </div>
+          </div>
+
+          <div class="pt-3 flex justify-center gap-3">
+            <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition">
+              Retake Quiz
+            </button>
+            <button onclick="switchMainTab('notes')" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+              Review Notes
+            </button>
+          </div>
+        </div>
+
+        <!-- Detailed Answer Review List -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-bold text-slate-900">Detailed Answer Review</h3>
+          <div id="res-review-list" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto py-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span><strong>041325HRM 5203</strong> • Performance &amp; Reward Management — Chapter 4 Study Portal</span>
+      <span>References: Armstrong • Aguinis • Kohli &amp; Deb (2012) • Dessler</span>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                    -->
+  <!-- =================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA SETS
+    // =========================================================================
+
+    const objectivesData = [
+      {
+        title: "Tracking Progress",
+        tag: "Measurement",
+        desc: "Continuously verify how well employees are advancing toward their established KPIs, milestones, and deliverables.",
+        impact: "Ensures work stays on schedule rather than discovering missed targets at the end of the quarter."
+      },
+      {
+        title: "Early Detection of Problems",
+        tag: "No Year-End Surprises",
+        desc: "Identify bottlenecks, resource shortages, or performance dips early in the cycle before they compound into major failures.",
+        impact: "Eliminates stressful 'Year-End Surprises' during formal performance appraisals."
+      },
+      {
+        title: "Timely Feedback & Coaching",
+        tag: "Development",
+        desc: "Provide real-time, constructive guidance and positive reinforcement while events are fresh in both the manager's and employee's minds.",
+        impact: "Accelerates skill acquisition and reinforces high-performing behaviors immediately."
+      },
+      {
+        title: "Identifying Training Needs",
+        tag: "TNA",
+        desc: "Pinpoint exact competency or technical skill gaps observed during daily operations.",
+        impact: "Allows HR and managers to deploy targeted workshops or mentoring rather than generic training."
+      },
+      {
+        title: "Basis for Fair Appraisal & Rewards",
+        tag: "Equity",
+        desc: "Accumulate objective, year-round evidence to support annual ratings, merit pay, bonuses, and promotion decisions.",
+        impact: "Replaces gut feelings and Recency Bias with verifiable facts."
+      },
+      {
+        title: "Goal Alignment",
+        tag: "Strategy",
+        desc: "Keep day-to-day individual tasks synchronized with shifting departmental priorities and organizational strategy.",
+        impact: "Prevents wasted effort on outdated or low-priority activities."
+      }
+    ];
+
+    const monitoringSteps = [
+      {
+        step: 1,
+        short: "Standards & KPIs",
+        title: "Setting Standards & KPIs",
+        desc: "Establish clear, measurable Key Performance Indicators (KPIs), quality benchmarks, and behavioral expectations at the start of the cycle so both manager and employee share the exact same definition of success.",
+        example: "A customer support manager sets two clear KPIs for the quarter: Average Response Time under 4 hours and Customer Satisfaction (CSAT) Score of 90% or higher."
+      },
+      {
+        step: 2,
+        short: "Methods & Tools",
+        title: "Selecting Monitoring Methods & Tools",
+        desc: "Choose appropriate, non-intrusive tracking mechanisms suited to the job role—such as weekly 1-on-1 check-ins, automated KPI dashboards, direct workplace observation, or bi-weekly progress reports.",
+        example: "Instead of micromanaging, the manager uses a live CRM dashboard for ticket metrics combined with a 15-minute Friday 1-on-1 check-in."
+      },
+      {
+        step: 3,
+        short: "Data Collection",
+        title: "Data Collection & Measurement",
+        desc: "Systematically gather quantitative outputs (sales figures, defect rates, completion times) and qualitative observations (client feedback, teamwork incidents) at regular intervals.",
+        example: "At the end of Month 1, the CRM dashboard shows the agent's Average Response Time is 5.5 hours and CSAT is 86%."
+      },
+      {
+        step: 4,
+        short: "Gap Analysis",
+        title: "Comparing Actual Performance with Standards",
+        desc: "Compare collected data against the predetermined KPIs to identify performance gaps (negative deviations) or standout achievements (positive deviations), and diagnose root causes.",
+        example: "Comparing actuals (5.5 hrs / 86%) against standards (4 hrs / 90%) reveals a 1.5-hour speed gap caused by a new, unfamiliar ticketing software."
+      },
+      {
+        step: 5,
+        short: "Feedback & Coaching",
+        title: "Ongoing Feedback & Coaching",
+        desc: "Share findings with the employee in a supportive, two-way conversation. Recognize strengths and coach the employee through specific hurdles rather than waiting for the annual review.",
+        example: "During the 1-on-1, the manager praises the agent's polite tone and walks through shortcuts in the new ticketing software to speed up responses."
+      },
+      {
+        step: 6,
+        short: "Corrective Action",
+        title: "Corrective Action & Goal Adjustment",
+        desc: "Implement targeted solutions—such as additional training, workflow adjustments, or resource reallocation—and recalibrate goals if external business conditions have changed.",
+        example: "The manager enrolls the agent in a 2-hour CRM refresher workshop; by Month 2, response time drops to 3.4 hours and CSAT rises to 92%."
+      }
+    ];
+
+    const documentationTypes = [
+      {
+        name: "Critical Incident Logs / Manager's Diary",
+        cat: "ongoing",
+        desc: "A continuous, dated record of unusually effective or ineffective employee behaviors observed throughout the review period.",
+        use: "Prevents Recency Effect and supplies concrete examples for feedback."
+      },
+      {
+        name: "Coaching & Check-in Notes",
+        cat: "ongoing",
+        desc: "Brief summaries of regular 1-on-1 meetings, capturing progress updates, roadblocks discussed, and agreed-upon action items.",
+        use: "Ensures continuity and mutual accountability between sessions."
+      },
+      {
+        name: "Formal Appraisal Forms",
+        cat: "formal",
+        desc: "Signed, standardized mid-year or annual evaluation documents recording official ratings, narrative comments, and employee acknowledgments.",
+        use: "Serves as the official HR record for pay, promotion, and legal compliance."
+      },
+      {
+        name: "Performance Improvement Plan (PIP)",
+        cat: "formal",
+        desc: "A structured, time-bound written plan (typically 30–90 days) for consistently underperforming employees detailing exact gaps, expected milestones, support provided, and consequences.",
+        use: "Gives struggling employees a fair, clear chance to improve—or creates legal documentation if termination is required."
+      },
+      {
+        name: "Training & Development Records",
+        cat: "ongoing",
+        desc: "Logs of workshops, certifications, mentoring sessions, and skill upgrades completed by the employee during the review cycle.",
+        use: "Tracks return on training investment and supports career/succession planning."
+      }
+    ];
+
+    const docComparisons = [
+      {
+        topic: "Deadline Compliance",
+        bad: "He is lazy and doesn't care about his work.",
+        good: "Missed 3 project deadlines in October (Oct 5, Oct 14, and Oct 22) without prior notice, delaying client delivery by 4 days."
+      },
+      {
+        topic: "Teamwork & Communication",
+        bad: "She has a bad attitude and is hard to work with.",
+        good: "Interrupted colleagues three times during the Nov 10 sprint review and declined to share the Q3 dataset requested by the marketing team."
+      },
+      {
+        topic: "Punctuality / Attendance",
+        bad: "Always shows up late whenever he feels like it.",
+        good: "Arrived 25–40 minutes past the 9:00 AM shift start on 5 occasions between Sept 1 and Sept 20 (documented via biometric log)."
+      },
+      {
+        topic: "Positive Achievement",
+        bad: "Great employee, always does a fantastic job!",
+        good: "Redesigned the monthly inventory reconciliation sheet on Aug 12, reducing processing time from 6 hours to 2 hours with zero errors."
+      }
+    ];
+
+    const flashcardsData = [
+      { cat: "Definition (Armstrong)", front: "Michael Armstrong's Definition of Performance Monitoring", back: "Consistently measuring performance and providing ongoing feedback to employees and work groups on their progress toward reaching their goals." },
+      { cat: "Definition (Aguinis)", front: "Herman Aguinis's Core View on Monitoring", back: "Performance management is NOT a once-a-year event; monitoring is the ongoing process of regular manager-employee communication to track progress and resolve obstacles." },
+      { cat: "Core Concept", front: "Why does Performance Monitoring prevent 'Year-End Surprises'?", back: "Because performance gaps are detected, discussed, and corrected continuously throughout the year rather than being revealed for the first time at the annual appraisal." },
+      { cat: "Objectives", front: "6 Key Objectives of Performance Monitoring", back: "1. Tracking Progress, 2. Early Detection of Problems, 3. Timely Feedback & Coaching, 4. Identifying Training Needs, 5. Basis for Fair Appraisal & Rewards, 6. Goal Alignment." },
+      { cat: "Process", front: "6 Steps of the Performance Monitoring Process", back: "1. Set Standards & KPIs → 2. Select Monitoring Methods → 3. Data Collection & Measurement → 4. Gap/Deviation Analysis → 5. Ongoing Feedback & Coaching → 6. Corrective Action & Goal Adjustment." },
+      { cat: "Process Step 2", front: "Common Performance Monitoring Tools & Methods", back: "Weekly 1-on-1 check-ins, automated KPI dashboards, direct workplace observation, and periodic progress reports." },
+      { cat: "Process Step 4", front: "What is Gap / Deviation Analysis?", back: "Comparing an employee's actual measured performance against predetermined standards/KPIs to identify negative gaps or positive exceedances." },
+      { cat: "Documentation", front: "Performance Management Documentation", back: "The systematic, written recording of employee performance data, critical incidents, coaching notes, appraisals, and improvement plans throughout the year." },
+      { cat: "Doc Type", front: "Critical Incident Log / Manager's Diary", back: "A dated, ongoing record kept by a manager noting specific examples of unusually effective or ineffective employee job behaviors." },
+      { cat: "Doc Type", front: "Performance Improvement Plan (PIP)", back: "A formal, time-bound written plan (e.g., 30–90 days) outlining specific performance gaps, required milestones, manager support, and consequences for an underperforming employee." },
+      { cat: "Doc Type", front: "Coaching & Check-in Notes", back: "Written summaries of regular 1-on-1 meetings capturing progress updates, obstacles, feedback given, and agreed action items." },
+      { cat: "Importance", front: "How does Documentation reduce the Recency Effect?", back: "By providing factual records from the entire year so managers do not rely solely on memory of the employee's most recent few weeks." },
+      { cat: "Importance", front: "Legal Defensibility in PM Documentation", back: "Objective, consistent written records serve as verifiable evidence protecting the organization in disputes over promotions, withheld pay, or wrongful termination." },
+      { cat: "Best Practices", front: "4 Best Practices for PM Documentation", back: "1. Factual & Objective (observable data, not opinions), 2. Timely (recorded right away), 3. Consistent (same standards for all), 4. Confidential (securely stored)." },
+      { cat: "Best Practices", front: "Subjective vs. Objective Documentation Example", back: "Bad (Subjective): 'He is lazy.' | Good (Objective): 'Missed 3 project deadlines in October: Oct 5, Oct 14, and Oct 22.'" },
+      { cat: "Authors", front: "Key Reference Authors for Chapter 4", back: "Michael Armstrong (Handbook of PM), Herman Aguinis (Performance Management), Gary Dessler (HRM), and Kohli & Deb (2012, Performance Management)." }
+    ];
+
+    const mcqQuestions = [
+      {
+        topic: "Definition (Armstrong)",
+        q: "According to Michael Armstrong, what are the two core components of Performance Monitoring?",
+        options: [
+          "Annual salary benchmarking and job evaluation",
+          "Consistently measuring performance and providing ongoing feedback on progress toward goals",
+          "Conducting exit interviews and calculating turnover rates",
+          "Punishing missed deadlines and enforcing strict attendance policies"
+        ],
+        correct: 1,
+        explanation: "Armstrong defines performance monitoring as consistently measuring performance and providing ongoing feedback to employees and work groups on their progress toward reaching their goals."
+      },
+      {
+        topic: "Core Concept (Aguinis)",
+        q: "Herman Aguinis emphasizes that Performance Monitoring is critical because Performance Management should be:",
+        options: [
+          "A once-a-year formal event conducted exclusively by HR",
+          "An ongoing, year-round process of communication and progress tracking",
+          "Focused solely on financial rewards rather than coaching",
+          "Kept confidential from employees until the end of the fiscal year"
+        ],
+        correct: 1,
+        explanation: "Aguinis stresses that performance management is an ongoing process, not a once-a-year event; monitoring keeps managers and employees continuously aligned."
+      },
+      {
+        topic: "Objectives",
+        q: "How does continuous Performance Monitoring eliminate 'Year-End Surprises'?",
+        options: [
+          "By guaranteeing every employee receives an annual bonus",
+          "By detecting performance gaps early and addressing them through timely feedback throughout the year",
+          "By removing the formal annual appraisal completely",
+          "By keeping KPIs unchanged regardless of market shifts"
+        ],
+        correct: 1,
+        explanation: "Early detection of problems and ongoing coaching ensure employees always know where they stand, preventing shocking negative ratings at year-end."
+      },
+      {
+        topic: "Objectives",
+        q: "Which of the following is NOT an objective of Performance Monitoring?",
+        options: [
+          "Identifying training and development needs early",
+          "Aligning daily employee tasks with organizational goals",
+          "Micromanaging employees' personal lives outside work",
+          "Building an objective basis for fair appraisals and rewards"
+        ],
+        correct: 2,
+        explanation: "Performance monitoring focuses on job-related progress, coaching, TNA, alignment, and fair appraisal—never intrusive micromanagement of personal life."
+      },
+      {
+        topic: "Monitoring Process",
+        q: "What is the FIRST step in the 6-step Performance Monitoring Process?",
+        options: [
+          "Conducting a Performance Improvement Plan (PIP)",
+          "Comparing actual performance with standards",
+          "Setting clear Standards and KPIs",
+          "Filing formal appraisal forms with HR"
+        ],
+        correct: 2,
+        explanation: "You cannot monitor or measure progress without first establishing clear, measurable Standards and KPIs (Step 1)."
+      },
+      {
+        topic: "Monitoring Process",
+        q: "In Step 2 of the Monitoring Process (Selecting Monitoring Methods & Tools), which combination represents effective modern monitoring tools?",
+        options: [
+          "1-on-1 check-ins, KPI dashboards, direct observation, and progress reports",
+          "Anonymous office gossip and unverified peer rumors",
+          "Annual confidential reports written strictly from memory",
+          "Waiting for customer lawsuits before reviewing employee work"
+        ],
+        correct: 0,
+        explanation: "Effective monitoring combines structured quantitative tools (dashboards, progress reports) with qualitative communication (1-on-1s, direct observation)."
+      },
+      {
+        topic: "Monitoring Process",
+        q: "During Step 4 (Comparing Actual Performance with Standards), a manager discovers an employee's output is 15% below target. This step is also known as:",
+        options: [
+          "Job Evaluation",
+          "Gap / Deviation Analysis",
+          "Forced Distribution",
+          "Succession Planning"
+        ],
+        correct: 1,
+        explanation: "Comparing actual measured performance against established standards to quantify shortfalls or exceedances is called Gap or Deviation Analysis."
+      },
+      {
+        topic: "Monitoring Process",
+        q: "In Step 6 of the Performance Monitoring Process (Corrective Action & Goal Adjustment), when should a manager adjust an employee's goals?",
+        options: [
+          "Never—goals must remain rigid even if the business environment changes",
+          "Whenever external conditions, priorities, or resources shift significantly",
+          "Only after terminating the employee",
+          "Every single morning before work begins"
+        ],
+        correct: 1,
+        explanation: "Monitoring is dynamic; if market conditions, company priorities, or available resources change, goals should be recalibrated to stay realistic and aligned."
+      },
+      {
+        topic: "Documentation Types",
+        q: "A manager maintains a dated notebook recording an employee's standout client rescue in March and a major safety violation in July. What type of documentation is this?",
+        options: [
+          "Training & Development Record",
+          "Critical Incident Log / Manager's Diary",
+          "Salary Survey Report",
+          "Job Description"
+        ],
+        correct: 1,
+        explanation: "A Critical Incident Log (or Manager's Diary) captures specific, dated examples of unusually effective or ineffective job behaviors throughout the year."
+      },
+      {
+        topic: "Documentation Types",
+        q: "What is the primary purpose of a Performance Improvement Plan (PIP)?",
+        options: [
+          "To reward the top 10% of performers with stock options",
+          "To provide a structured, time-bound written roadmap for a consistently underperforming employee to meet required standards",
+          "To track employee vacation days and sick leave",
+          "To replace all informal 1-on-1 coaching sessions"
+        ],
+        correct: 1,
+        explanation: "A PIP is a formal, time-bound plan (e.g., 30–90 days) detailing exact performance gaps, measurable targets, support provided, and consequences if improvement is not achieved."
+      },
+      {
+        topic: "Importance of Documentation",
+        q: "Which common rater bias is MOST directly reduced by maintaining year-round Performance Management Documentation?",
+        options: [
+          "Recency Effect",
+          "Job Rotation Bias",
+          "Salary Compression",
+          "Span of Control Error"
+        ],
+        correct: 0,
+        explanation: "The Recency Effect occurs when managers only remember the last few weeks of performance; year-round documentation ensures the full year is fairly represented."
+      },
+      {
+        topic: "Importance of Documentation",
+        q: "Why is 'Legal Defensibility' considered a major reason for maintaining accurate PM documentation?",
+        options: [
+          "It allows managers to fire employees without any reason",
+          "It provides objective, verifiable evidence to defend HR decisions against wrongful termination or discrimination claims",
+          "It eliminates the need to follow national labor laws",
+          "It guarantees employees cannot ask for a raise"
+        ],
+        correct: 1,
+        explanation: "Consistent, factual documentation proves that employment actions (terminations, demotions, withheld increments) were based on legitimate job performance rather than bias."
+      },
+      {
+        topic: "Best Practices",
+        q: "Which of the following is an example of GOOD (Factual & Objective) performance documentation?",
+        options: [
+          "'Rahim has a terrible attitude and is very lazy.'",
+          "'Rahim seems unmotivated lately and doesn't try hard enough.'",
+          "'Rahim missed 3 project deadlines in October: Oct 5, Oct 14, and Oct 22.'",
+          "'Rahim is probably going through personal issues and can't focus.'"
+        ],
+        correct: 2,
+        explanation: "Good documentation records specific, observable facts and dates without subjective labels, assumptions, or emotional judgments."
+      },
+      {
+        topic: "Best Practices",
+        q: "Why should performance documentation be 'Timely'?",
+        options: [
+          "So managers can log incidents immediately while facts, dates, and context are accurate",
+          "So HR can publish employee mistakes on the company noticeboard",
+          "So managers can write all 12 months of notes on December 31st",
+          "To increase the amount of paperwork required by the department"
+        ],
+        correct: 0,
+        explanation: "Recording observations shortly after they happen prevents memory decay and ensures accuracy."
+      },
+      {
+        topic: "Best Practices",
+        q: "Which best practice ensures that a manager does not document minor mistakes for one employee while ignoring identical mistakes by a favorite employee?",
+        options: [
+          "Confidentiality",
+          "Consistency",
+          "Central Tendency",
+          "Halo Effect"
+        ],
+        correct: 1,
+        explanation: "Consistency requires applying the exact same documentation standards, criteria, and frequency across all employees fairly."
+      }
+    ];
+
+    // =========================================================================
+    // 2. TAB NAVIGATION & ACCORDION LOGIC
+    // =========================================================================
+    function switchMainTab(tabName) {
+      ['notes', 'flashcards', 'quiz'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`nav-${t}`);
+        btn.classList.remove('bg-white', 'text-brand-700', 'shadow-sm');
+        btn.classList.add('text-slate-600');
+      });
+
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      activeBtn.classList.add('bg-white', 'text-brand-700', 'shadow-sm');
+      activeBtn.classList.remove('text-slate-600');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAccordion(id) {
+      const item = document.getElementById(id);
+      const body = item.querySelector('.accordion-body');
+      const icon = item.querySelector('.accordion-icon');
+      const isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      } else {
+        body.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    function toggleAllAccordions(expand) {
+      document.querySelectorAll('.accordion-item').forEach(item => {
+        const body = item.querySelector('.accordion-body');
+        const icon = item.querySelector('.accordion-icon');
+        if (expand) {
+          body.classList.remove('hidden');
+          icon.classList.add('rotate-180');
+        } else {
+          body.classList.add('hidden');
+          icon.classList.remove('rotate-180');
+        }
+      });
+    }
+
+    function jumpToSection(id) {
+      const item = document.getElementById(id);
+      const body = item.querySelector('.accordion-body');
+      const icon = item.querySelector('.accordion-icon');
+      body.classList.remove('hidden');
+      icon.classList.add('rotate-180');
+      item.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // 3. OBJECTIVES CARDS
+    // =========================================================================
+    function renderObjectives() {
+      const grid = document.getElementById('objectives-grid');
+      grid.innerHTML = objectivesData.map((obj, idx) => `
+        <div onclick="toggleObjectiveImpact(${idx})" class="cursor-pointer p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-brand-400 hover:shadow-md transition space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 text-[10px] font-bold uppercase">${obj.tag}</span>
+            <span class="text-[11px] font-semibold text-slate-400">Impact ▾</span>
+          </div>
+          <h5 class="font-bold text-slate-900 text-sm">${idx + 1}. ${obj.title}</h5>
+          <p class="text-xs text-slate-600 leading-relaxed">${obj.desc}</p>
+          <div id="obj-impact-${idx}" class="hidden mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 leading-relaxed">
+            <strong>Practical Impact:</strong> ${obj.impact}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleObjectiveImpact(idx) {
+      document.getElementById(`obj-impact-${idx}`).classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE 6-STEP MONITORING PROCESS STEPPER
+    // =========================================================================
+    let currentStepIdx = 0;
+
+    function renderStepper() {
+      const btnContainer = document.getElementById('stepper-buttons');
+      btnContainer.innerHTML = monitoringSteps.map((s, idx) => {
+        const active = idx === currentStepIdx;
+        return `
+          <button onclick="setStep(${idx})" class="p-3 rounded-xl text-left border transition-all ${
+            active
+              ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+              : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50/40'
+          }">
+            <div class="text-[11px] font-bold uppercase ${active ? 'text-brand-100' : 'text-slate-400'}">Step ${s.step}</div>
+            <div class="text-xs font-bold mt-0.5 leading-snug">${s.short}</div>
+          </button>
+        `;
+      }).join('');
+
+      const activeStep = monitoringSteps[currentStepIdx];
+      document.getElementById('stepper-detail').innerHTML = `
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold">Step ${activeStep.step} of 6</span>
+          <h4 class="text-lg font-bold text-slate-900">${activeStep.title}</h4>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${activeStep.desc}</p>
+        <div class="p-4 rounded-xl bg-white border border-emerald-200 flex items-start gap-3">
+          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase shrink-0 mt-0.5">Example</span>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${activeStep.example}</p>
+        </div>
+      `;
+      document.getElementById('stepper-counter').textContent = `Step ${activeStep.step} of 6`;
+    }
+
+    function setStep(idx) {
+      currentStepIdx = idx;
+      renderStepper();
+    }
+
+    function changeStep(delta) {
+      currentStepIdx = (currentStepIdx + delta + monitoringSteps.length) % monitoringSteps.length;
+      renderStepper();
+    }
+
+    // =========================================================================
+    // 5. DOCUMENTATION TYPES & GOOD VS. BAD WIDGET
+    // =========================================================================
+    function filterDocs(filter) {
+      ['all', 'ongoing', 'formal'].forEach(f => {
+        const btn = document.getElementById(`doc-filter-${f}`);
+        if (f === filter) {
+          btn.classList.add('bg-white', 'text-brand-700', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-white', 'text-brand-700', 'shadow-sm');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      const list = filter === 'all' ? documentationTypes : documentationTypes.filter(d => d.cat === filter);
+      const grid = document.getElementById('docs-grid');
+      grid.innerHTML = list.map(d => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:shadow-md transition flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h5 class="font-bold text-slate-900 text-sm">${d.name}</h5>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase shrink-0 ${
+                d.cat === 'ongoing' ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-800'
+              }">${d.cat}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${d.desc}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-200/70 text-[11px] text-emerald-700">
+            <strong>Key Value:</strong> ${d.use}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let docCompareMode = 'side';
+
+    function setDocCompareMode(mode) {
+      docCompareMode = mode;
+      ['side', 'bad', 'good'].forEach(m => {
+        const btn = document.getElementById(`cmp-btn-${m}`);
+        if (m === mode) {
+          btn.classList.add('bg-brand-600', 'text-white');
+          btn.classList.remove('text-slate-300');
+        } else {
+          btn.classList.remove('bg-brand-600', 'text-white');
+          btn.classList.add('text-slate-300');
+        }
+      });
+      renderDocComparisons();
+    }
+
+    function renderDocComparisons() {
+      const container = document.getElementById('doc-compare-container');
+      container.innerHTML = docComparisons.map(item => `
+        <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-brand-200">${item.topic}</div>
+          <div class="grid grid-cols-1 ${docCompareMode === 'side' ? 'md:grid-cols-2' : ''} gap-3">
+            ${docCompareMode !== 'good' ? `
+              <div class="p-3 rounded-lg bg-rose-950/60 border border-rose-500/40">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-rose-300 mb-1">✕ Bad (Subjective / Biased)</span>
+                <p class="text-xs sm:text-sm text-rose-100 italic">"${item.bad}"</p>
+              </div>
+            ` : ''}
+            ${docCompareMode !== 'bad' ? `
+              <div class="p-3 rounded-lg bg-emerald-950/60 border border-emerald-500/40">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1">✓ Good (Factual &amp; Objective)</span>
+                <p class="text-xs sm:text-sm text-emerald-100">"${item.good}"</p>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. 3D FLASHCARDS LOGIC
+    // =========================================================================
+    let fcDeck = [...flashcardsData];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function renderFlashcard() {
+      const card = fcDeck[fcIndex];
+      const inner = document.getElementById('fc-inner');
+      fcFlipped = false;
+      inner.classList.remove('rotate-y-180');
+
+      document.getElementById('fc-category').textContent = card.cat;
+      document.getElementById('fc-category-back').textContent = card.cat;
+      document.getElementById('fc-front').textContent = card.front;
+      document.getElementById('fc-back').textContent = card.back;
+      document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+      document.getElementById('fc-progress').style.width = `${((fcIndex + 1) / fcDeck.length) * 100}%`;
+    }
+
+    function flipCard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-inner').classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    function nextCard() {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const fcTabVisible = !document.getElementById('tab-flashcards').classList.contains('hidden');
+      if (!fcTabVisible) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    // =========================================================================
+    // 7. WEB AUDIO API SOUND EFFECTS
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      return audioCtx;
+    }
+
+    function playChime(isCorrect) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume();
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        if (isCorrect) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(190, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        }
+      } catch (e) {
+        // Gracefully ignore audio errors
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-icon').textContent = icon;
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Sound: ON' : 'Sound: OFF';
+      document.querySelectorAll('.sound-icon-sync').forEach(el => el.textContent = icon);
+    }
+
+    // =========================================================================
+    // 8. MCQ QUIZ PORTAL LOGIC
+    // =========================================================================
+    let quizMode = 'practice';
+    let quizIdx = 0;
+    let userAnswers = [];
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    const EXAM_DURATION_SEC = 600; // 10 minutes
+
+    function selectQuizMode(mode) {
+      quizMode = mode;
+      const pCard = document.getElementById('mode-card-practice');
+      const eCard = document.getElementById('mode-card-exam');
+      if (mode === 'practice') {
+        pCard.classList.add('border-brand-600', 'bg-brand-50/40');
+        pCard.classList.remove('border-slate-200', 'bg-white');
+        eCard.classList.remove('border-brand-600', 'bg-brand-50/40');
+        eCard.classList.add('border-slate-200', 'bg-white');
+      } else {
+        eCard.classList.add('border-brand-600', 'bg-brand-50/40');
+        eCard.classList.remove('border-slate-200', 'bg-white');
+        pCard.classList.remove('border-brand-600', 'bg-brand-50/40');
+        pCard.classList.add('border-slate-200', 'bg-white');
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startQuiz() {
+      quizIdx = 0;
+      userAnswers = new Array(mcqQuestions.length).fill(null);
+      secondsElapsed = 0;
+
+      document.getElementById('quiz-start').classList.add('hidden');
+      document.getElementById('quiz-results').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+
+      document.getElementById('quiz-mode-badge').textContent = quizMode === 'practice' ? 'Practice Mode' : 'Exam Mode';
+
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        updateTimerDisplay();
+        if (quizMode === 'exam' && secondsElapsed >= EXAM_DURATION_SEC) {
+          finishQuiz();
+        }
+      }, 1000);
+
+      renderQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const timerEl = document.getElementById('quiz-timer');
+      const timerBox = document.getElementById('quiz-timer-box');
+      if (quizMode === 'exam') {
+        const remaining = Math.max(0, EXAM_DURATION_SEC - secondsElapsed);
+        timerEl.textContent = formatTime(remaining);
+        if (remaining <= 60) {
+          timerBox.classList.add('bg-rose-100', 'text-rose-700');
+          timerBox.classList.remove('bg-slate-100', 'text-slate-800');
+        } else {
+          timerBox.classList.remove('bg-rose-100', 'text-rose-700');
+          timerBox.classList.add('bg-slate-100', 'text-slate-800');
+        }
+      } else {
+        timerEl.textContent = formatTime(secondsElapsed);
+        timerBox.classList.remove('bg-rose-100', 'text-rose-700');
+        timerBox.classList.add('bg-slate-100', 'text-slate-800');
+      }
+    }
+
+    function renderQuestion() {
+      const item = mcqQuestions[quizIdx];
+      const chosen = userAnswers[quizIdx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('quiz-q-counter').textContent = `Question ${quizIdx + 1} of ${mcqQuestions.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((quizIdx + 1) / mcqQuestions.length) * 100}%`;
+      document.getElementById('quiz-topic-tag').textContent = item.topic;
+      document.getElementById('quiz-question-text').textContent = `${quizIdx + 1}. ${item.q}`;
+
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = item.options.map((opt, idx) => {
+        let style = 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/30 text-slate-800';
+        const isLockedPractice = quizMode === 'practice' && chosen !== null;
+
+        if (isLockedPractice) {
+          if (idx === item.correct) {
+            style = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+          } else if (idx === chosen && chosen !== item.correct) {
+            style = 'border-rose-500 bg-rose-50 text-rose-900 font-semibold';
+          } else {
+            style = 'border-slate-200 bg-slate-50 text-slate-500 opacity-75';
+          }
+        } else if (quizMode === 'exam' && chosen === idx) {
+          style = 'border-brand-600 bg-brand-50 text-brand-900 font-semibold ring-1 ring-brand-600';
+        }
+
+        return `
+          <button onclick="selectOption(${idx})" ${isLockedPractice ? 'disabled' : ''} class="w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3 ${style}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
+              (isLockedPractice && idx === item.correct) ? 'bg-emerald-600 text-white' :
+              (isLockedPractice && idx === chosen && chosen !== item.correct) ? 'bg-rose-600 text-white' :
+              (quizMode === 'exam' && chosen === idx) ? 'bg-brand-600 text-white' :
+              'bg-slate-100 text-slate-600'
+            }">${letters[idx]}</span>
+            <span class="text-sm sm:text-base leading-snug pt-0.5">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const expBox = document.getElementById('quiz-explanation-box');
+      if (quizMode === 'practice' && chosen !== null) {
+        const isRight = chosen === item.correct;
+        expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+        if (isRight) {
+          expBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        } else {
+          expBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+        }
+        expBox.innerHTML = `
+          <div class="font-bold mb-1">${isRight ? '✓ Correct!' : '✕ Incorrect'}</div>
+          <div>${item.explanation}</div>
+        `;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('quiz-prev-btn').disabled = quizIdx === 0;
+      const isLast = quizIdx === mcqQuestions.length - 1;
+      document.getElementById('quiz-next-btn').classList.toggle('hidden', isLast);
+      document.getElementById('quiz-submit-btn').classList.toggle('hidden', !isLast);
+    }
+
+    function selectOption(optIdx) {
+      if (quizMode === 'practice' && userAnswers[quizIdx] !== null) return;
+      userAnswers[quizIdx] = optIdx;
+      if (quizMode === 'practice') {
+        playChime(optIdx === mcqQuestions[quizIdx].correct);
+      }
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (quizIdx < mcqQuestions.length - 1) {
+        quizIdx++;
+        renderQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (quizIdx > 0) {
+        quizIdx--;
+        renderQuestion();
+      }
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-results').classList.remove('hidden');
+
+      let correctCount = 0;
+      mcqQuestions.forEach((q, i) => {
+        if (userAnswers[i] === q.correct) correctCount++;
+      });
+
+      const pct = Math.round((correctCount / mcqQuestions.length) * 100);
+      document.getElementById('res-score-headline').textContent = `${correctCount} / ${mcqQuestions.length}`;
+      document.getElementById('res-percent').textContent = `${pct}%`;
+      document.getElementById('res-correct').textContent = correctCount;
+      document.getElementById('res-time').textContent = formatTime(secondsElapsed);
+
+      let msg = "Keep reviewing the Interactive Notes and Flashcards to master Chapter 4!";
+      if (pct >= 85) msg = "Outstanding! You have exam-ready mastery of Chapter 4: Performance Monitoring.";
+      else if (pct >= 70) msg = "Great job! Review the missed explanations below to aim for 100%.";
+      document.getElementById('res-feedback-msg').textContent = msg;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const reviewList = document.getElementById('res-review-list');
+      reviewList.innerHTML = mcqQuestions.map((q, i) => {
+        const uAns = userAnswers[i];
+        const isCorrect = uAns === q.correct;
+        return `
+          <div class="bg-white rounded-2xl border ${isCorrect ? 'border-emerald-200' : 'border-rose-200'} p-5 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase text-slate-500">Q${i + 1} • ${q.topic}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${isCorrect ? 'Correct' : (uAns === null ? 'Unanswered' : 'Incorrect')}
+              </span>
+            </div>
+            <p class="font-bold text-slate-900 text-sm sm:text-base">${q.q}</p>
+            <div class="text-xs sm:text-sm space-y-1 pt-1">
+              <p class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                <strong>Your Answer:</strong> ${uAns !== null ? `${letters[uAns]}. ${q.options[uAns]}` : 'No answer selected'}
+              </p>
+              ${!isCorrect ? `<p class="text-emerald-700"><strong>Correct Answer:</strong> ${letters[q.correct]}. ${q.options[q.correct]}</p>` : ''}
+              <p class="text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100 mt-2">
+                <strong>Explanation:</strong> ${q.explanation}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      clearInterval(timerInterval);
+      document.getElementById('quiz-results').classList.add('hidden');
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-start').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderObjectives();
+      renderStepper();
+      filterDocs('all');
+      renderDocComparisons();
+      renderFlashcard();
+    });
+  </script>
+</body>
+</html>

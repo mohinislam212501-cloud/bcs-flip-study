@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 3: Performance Appraisal — 041325HRM 5203</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 3D Flashcard Flip Styles */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Smooth Accordion Transition */
+    .accordion-content {
+      transition: max-height 0.3s ease-out, opacity 0.25s ease-out;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand / Course Info -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+            PA
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">
+                041325HRM 5203
+              </span>
+              <span class="text-xs text-slate-500 font-medium hidden sm:inline">Performance &amp; Reward Management</span>
+            </div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight mt-0.5">
+              Chapter 3: Performance Appraisal
+            </h1>
+          </div>
+        </div>
+
+        <!-- 3 Main Tabs -->
+        <nav class="flex bg-slate-100 p-1 rounded-xl gap-1 overflow-x-auto" aria-label="Main Navigation">
+          <button id="nav-notes" onclick="switchMainTab('notes')" class="main-tab-btn flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap bg-white text-brand-700 shadow-sm">
+            1. Interactive Notes
+          </button>
+          <button id="nav-flashcards" onclick="switchMainTab('flashcards')" class="main-tab-btn flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900">
+            2. Flashcards
+          </button>
+          <button id="nav-quiz" onclick="switchMainTab('quiz')" class="main-tab-btn flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900">
+            3. MCQ Quiz
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: INTERACTIVE NOTES                                            -->
+    <!-- =================================================================== -->
+    <section id="tab-notes" class="space-y-6">
+      <!-- Intro Banner & Quick Controls -->
+      <div class="bg-gradient-to-r from-brand-700 to-indigo-600 rounded-2xl p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-brand-100 text-xs font-semibold uppercase tracking-wider">Exam-Ready Study Guide • CLO 4 &amp; CLO 5</p>
+          <h2 class="text-2xl font-bold mt-1">Performance Appraisal: Complete Notes</h2>
+          <p class="text-brand-100 text-sm mt-1">
+            Synthesized from <em>Kohli &amp; Deb (2012)</em>, <em>Shields et al. (2015)</em>, and <em>Armstrong (2010)</em>.
+          </p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <button onclick="toggleAllAccordions(true)" class="px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
+            Expand All
+          </button>
+          <button onclick="toggleAllAccordions(false)" class="px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
+            Collapse All
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Jump Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="jumpToSection('sec-1')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-700 text-xs font-medium text-slate-600 transition shadow-sm">1. Definition &amp; Characteristics</button>
+        <button onclick="jumpToSection('sec-2')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-700 text-xs font-medium text-slate-600 transition shadow-sm">2. Objectives &amp; Necessity</button>
+        <button onclick="jumpToSection('sec-3')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-700 text-xs font-medium text-slate-600 transition shadow-sm">3. 6 Phases (Stepper)</button>
+        <button onclick="jumpToSection('sec-4')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-700 text-xs font-medium text-slate-600 transition shadow-sm">4. Approaches &amp; Methods</button>
+        <button onclick="jumpToSection('sec-5')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-700 text-xs font-medium text-slate-600 transition shadow-sm">5. Common Rating Errors</button>
+        <button onclick="jumpToSection('sec-6')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-700 text-xs font-medium text-slate-600 transition shadow-sm">6. Arguments &amp; HR Mistakes</button>
+      </div>
+
+      <!-- ACCORDION 1: Definition & Characteristics -->
+      <div id="sec-1" class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleAccordion('sec-1')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">1</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Definition &amp; Characteristics of Performance Appraisal</h3>
+          </div>
+          <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="accordion-body px-6 pb-6 pt-2 border-t border-slate-100 space-y-5">
+          <div class="bg-brand-50/70 border-l-4 border-brand-600 p-4 rounded-r-xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1">Academic Definition (Kohli &amp; Deb, 2012)</p>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              <strong>Performance Appraisal (PA)</strong> is a systematic, formal, and periodic process of evaluating an individual employee's job-related performance, behaviors, and future potential against predetermined standards. While <em>Performance Management</em> is an ongoing strategic process, <em>Performance Appraisal</em> is the formal assessment component used to inform administrative, developmental, and reward decisions.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">Key Characteristics</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h5 class="font-bold text-slate-900 text-sm">Systematic &amp; Formal</h5>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Follows a structured methodology and standardized criteria rather than casual or ad-hoc opinions.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h5 class="font-bold text-slate-900 text-sm">Periodic Process</h5>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Conducted at regular intervals (e.g., semi-annually or annually) to track progress over a review cycle.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h5 class="font-bold text-slate-900 text-sm">Objective &amp; Job-Related</h5>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Focuses on measurable KPIs, actual outputs, and observable job behaviors rather than personal traits.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h5 class="font-bold text-slate-900 text-sm">Developmental Orientation</h5>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Identifies skill gaps and future growth potential, not merely past errors or deficiencies.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h5 class="font-bold text-slate-900 text-sm">Feedback-Driven</h5>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Involves two-way communication so employees understand their standing and improvement roadmap.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h5 class="font-bold text-slate-900 text-sm">Strategic Linkage</h5>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Aligns individual contributions with departmental objectives and organizational strategy (Shields et al., 2015).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCORDION 2: Objectives & Necessity -->
+      <div id="sec-2" class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleAccordion('sec-2')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">2</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Objectives &amp; Necessity: Administrative vs. Developmental</h3>
+          </div>
+          <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="accordion-body hidden px-6 pb-6 pt-2 border-t border-slate-100 space-y-4">
+          <p class="text-sm text-slate-600">
+            According to <strong>Kohli &amp; Deb (2012)</strong> and <strong>Armstrong (2010)</strong>, performance appraisal serves two primary categories of objectives. Click either card below to highlight its strategic role:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Administrative -->
+            <div onclick="highlightObjective('admin')" id="obj-admin" class="cursor-pointer p-5 rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 transition-all hover:shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold uppercase">Administrative Objectives</span>
+                <span class="text-xs font-semibold text-indigo-600">Past-Focused / Evaluative</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span> <span><strong>Compensation &amp; Rewards:</strong> Basis for merit pay increases, annual bonuses, and performance-linked incentives.</span></li>
+                <li class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span> <span><strong>Promotions &amp; Transfers:</strong> Objective data for selecting candidates for advancement or lateral job rotation.</span></li>
+                <li class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span> <span><strong>Retention &amp; Termination:</strong> Decisions regarding probation confirmation, layoffs, demotions, or discharges.</span></li>
+                <li class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span> <span><strong>Legal Defensibility:</strong> Documented evidence to protect the organization against wrongful termination or discrimination claims.</span></li>
+              </ul>
+            </div>
+
+            <!-- Developmental -->
+            <div onclick="highlightObjective('dev')" id="obj-dev" class="cursor-pointer p-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 transition-all hover:shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase">Developmental Objectives</span>
+                <span class="text-xs font-semibold text-emerald-600">Future-Focused / Growth</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span> <span><strong>Training Needs Analysis (TNA):</strong> Identifying specific competency gaps to design targeted training programs.</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span> <span><strong>Feedback &amp; Coaching:</strong> Providing constructive feedback to reinforce strengths and guide performance improvement.</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span> <span><strong>Career &amp; Succession Planning:</strong> Assessing long-term potential to build leadership pipelines.</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span> <span><strong>Motivation &amp; Engagement:</strong> Clarifying expectations and recognizing achievements to boost intrinsic motivation.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCORDION 3: Phases of Performance Appraisal (Interactive 6-Step Stepper) -->
+      <div id="sec-3" class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleAccordion('sec-3')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">3</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Phases of Performance Appraisal (Interactive 6-Step Process)</h3>
+          </div>
+          <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="accordion-body hidden px-6 pb-6 pt-4 border-t border-slate-100 space-y-5">
+          <!-- Stepper Buttons -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" id="stepper-buttons">
+            <!-- Populated by JS -->
+          </div>
+          <!-- Active Step Detail Card -->
+          <div id="stepper-detail" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 transition-all">
+            <!-- Populated by JS -->
+          </div>
+          <div class="flex items-center justify-between">
+            <button onclick="changePhaseStep(-1)" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 transition">
+              ← Previous Phase
+            </button>
+            <span id="stepper-counter" class="text-xs font-semibold text-slate-500">Phase 1 of 6</span>
+            <button onclick="changePhaseStep(1)" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-sm font-semibold text-white transition">
+              Next Phase →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCORDION 4: Approaches & Methods -->
+      <div id="sec-4" class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleAccordion('sec-4')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">4</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Approaches &amp; Methods of Performance Appraisal (CLO 5)</h3>
+          </div>
+          <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="accordion-body hidden px-6 pb-6 pt-4 border-t border-slate-100 space-y-6">
+          <!-- Interactive Filter Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex gap-2 bg-slate-100 p-1 rounded-xl">
+              <button onclick="filterMethods('all')" id="filter-all" class="method-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm transition">All (12)</button>
+              <button onclick="filterMethods('traditional')" id="filter-traditional" class="method-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">Traditional (7)</button>
+              <button onclick="filterMethods('modern')" id="filter-modern" class="method-filter-btn px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">Modern (5)</button>
+            </div>
+            <span class="text-xs text-slate-500">Based on Kohli &amp; Deb (2012) classification</span>
+          </div>
+
+          <!-- Method Cards Grid -->
+          <div id="methods-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="pt-2">
+            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">Traditional vs. Modern Methods Comparison</h4>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700">
+                    <th class="p-3 font-bold border-b border-slate-200">Dimension</th>
+                    <th class="p-3 font-bold border-b border-slate-200">Traditional (Past-Oriented)</th>
+                    <th class="p-3 font-bold border-b border-slate-200">Modern (Future-Oriented)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-700">
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-semibold text-slate-900">Primary Focus</td>
+                    <td class="p-3">Past performance and personal traits (e.g., loyalty, punctuality).</td>
+                    <td class="p-3">Measurable results, job behaviors, and future development potential.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-semibold text-slate-900">Evaluator Role</td>
+                    <td class="p-3">Supervisor acts as a judge; top-down and one-way.</td>
+                    <td class="p-3">Supervisor acts as a coach/partner; multi-source and participative.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-semibold text-slate-900">Bias &amp; Subjectivity</td>
+                    <td class="p-3">High risk of Halo, Horn, Leniency, and Recency biases.</td>
+                    <td class="p-3">Lower bias due to behavioral anchors, KPIs, and multiple raters.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-semibold text-slate-900">Cost &amp; Time</td>
+                    <td class="p-3">Inexpensive, quick, and easy to administer.</td>
+                    <td class="p-3">Time-consuming, resource-intensive, and requires training.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-semibold text-slate-900">Key Examples</td>
+                    <td class="p-3">Ranking, Paired Comparison, Forced Distribution, Graphic Rating Scale, ACR.</td>
+                    <td class="p-3">MBO, BARS, 360-Degree Appraisal, Assessment Centres, Balanced Scorecard.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCORDION 5: Common Rating Errors -->
+      <div id="sec-5" class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleAccordion('sec-5')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">5</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Common Rating Errors (Rater Biases)</h3>
+          </div>
+          <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="accordion-body hidden px-6 pb-6 pt-4 border-t border-slate-100 space-y-4">
+          <p class="text-sm text-slate-600">
+            Even the best appraisal tools fail if raters commit psychological errors. Click any card to toggle a concrete workplace example:
+          </p>
+          <div id="errors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCORDION 6: Arguments Against PA & HR Usage Mistakes -->
+      <div id="sec-6" class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleAccordion('sec-6')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 font-bold text-sm flex items-center justify-center">6</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Arguments Against PA &amp; HR Usage Mistakes (CLO 4)</h3>
+          </div>
+          <svg class="accordion-icon w-5 h-5 text-slate-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="accordion-body hidden px-6 pb-6 pt-4 border-t border-slate-100">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Arguments Against PA -->
+            <div class="p-5 rounded-2xl bg-rose-50/50 border border-rose-200">
+              <h4 class="text-sm font-bold text-rose-800 uppercase tracking-wider mb-3">Arguments Against Performance Appraisal</h4>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li><strong>Undermines Teamwork:</strong> Individual rankings and forced distributions foster unhealthy internal competition rather than collaboration.</li>
+                <li><strong>Subjectivity &amp; Office Politics:</strong> Ratings often reflect personal favoritism or political maneuvering rather than true merit.</li>
+                <li><strong>Anxiety &amp; Defensiveness:</strong> Annual "report card" reviews trigger stress, causing employees to hide mistakes instead of learning from them.</li>
+                <li><strong>Bureaucratic Paperwork:</strong> Often degenerates into a "tick-the-box" compliance exercise disconnected from daily work.</li>
+                <li><strong>Short-Term Focus:</strong> Overemphasis on annual metrics can discourage long-term innovation and risk-taking.</li>
+              </ul>
+            </div>
+
+            <!-- HR Usage Mistakes -->
+            <div class="p-5 rounded-2xl bg-amber-50/50 border border-amber-200">
+              <h4 class="text-sm font-bold text-amber-800 uppercase tracking-wider mb-3">Common Usage Mistakes Made by HR</h4>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li><strong>Lack of Rater Training:</strong> Failing to train managers on how to observe objectively, avoid rating errors, and deliver constructive feedback.</li>
+                <li><strong>Poorly Designed Criteria:</strong> Using vague, generic, or non-job-related forms (e.g., rating "attitude" instead of measurable outputs).</li>
+                <li><strong>No Follow-Up Action:</strong> Filing appraisal forms away without linking results to training, coaching, or reward systems.</li>
+                <li><strong>Excluding Employees from Design:</strong> Imposing an appraisal system top-down without employee input, reducing perceived fairness and buy-in.</li>
+                <li><strong>Conflicting Purposes:</strong> Trying to conduct pay-setting (evaluative) and career-coaching (developmental) in the exact same stressful meeting.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: INTERACTIVE FLASHCARDS                                       -->
+    <!-- =================================================================== -->
+    <section id="tab-flashcards" class="hidden max-w-3xl mx-auto space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Chapter 3 Flashcards</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Click the card (or press Space) to flip between term and exam-ready definition.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="fc-counter" class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 font-bold text-xs border border-brand-200">
+            Card 1 of 16
+          </span>
+          <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+            Shuffle
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+        <div id="fc-progress" class="bg-brand-600 h-2 rounded-full transition-all duration-300" style="width: 6.25%;"></div>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none" onclick="flipCard()">
+        <div id="fc-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+          <!-- Front -->
+          <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-slate-200 shadow-lg p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span id="fc-category" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider">Category</span>
+              <span class="text-xs text-slate-400 font-medium">FRONT • Click to flip</span>
+            </div>
+            <div class="text-center my-auto px-2">
+              <h3 id="fc-front" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">Term</h3>
+            </div>
+            <div class="text-center">
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-brand-600">
+                Tap card to reveal answer
+              </span>
+            </div>
+          </div>
+
+          <!-- Back -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-brand-700 to-indigo-800 text-white rounded-3xl shadow-lg p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span id="fc-category-back" class="px-3 py-1 rounded-full bg-white/15 text-brand-100 text-xs font-bold uppercase tracking-wider">Category</span>
+              <span class="text-xs text-brand-200 font-medium">BACK • Exam Answer</span>
+            </div>
+            <div class="my-auto text-center px-2">
+              <p id="fc-back" class="text-base sm:text-lg font-medium leading-relaxed text-white"></p>
+            </div>
+            <div class="text-center">
+              <span class="text-xs text-brand-200">Tap again to flip back</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Navigation Controls -->
+      <div class="flex items-center justify-between gap-3">
+        <button onclick="prevCard()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm shadow-sm transition">
+          ← Previous
+        </button>
+        <button onclick="flipCard()" class="px-5 py-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-sm border border-brand-200 transition">
+          Flip Card
+        </button>
+        <button onclick="nextCard()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition">
+          Next →
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: INTERACTIVE MCQ QUIZ PORTAL                                  -->
+    <!-- =================================================================== -->
+    <section id="tab-quiz" class="hidden max-w-4xl mx-auto space-y-6">
+
+      <!-- QUIZ START SCREEN -->
+      <div id="quiz-start" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Chapter 3 Assessment</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1">Performance Appraisal MCQ Portal</h2>
+            <p class="text-sm text-slate-600 mt-1">15 university-level multiple-choice questions covering all Chapter 3 topics &amp; CLOs.</p>
+          </div>
+          <!-- Sound Toggle -->
+          <button onclick="toggleSound()" class="self-start sm:self-center flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label">Sound: ON</span>
+          </button>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div onclick="selectQuizMode('practice')" id="mode-card-practice" class="cursor-pointer p-5 rounded-2xl border-2 border-brand-600 bg-brand-50/40 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-slate-900 text-base">Practice Mode</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 text-xs font-bold">Recommended</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Get instant feedback, subtle audio chimes, and detailed academic explanations immediately after answering each question. No time limit.
+            </p>
+          </div>
+
+          <div onclick="selectQuizMode('exam')" id="mode-card-exam" class="cursor-pointer p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-slate-900 text-base">Exam Mode</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">10:00 Timer</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Simulate a real university quiz with a live 10-minute countdown timer. Navigate freely between questions and submit at the end for your full score &amp; review.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition">
+            Start Quiz Now →
+          </button>
+        </div>
+      </div>
+
+      <!-- ACTIVE QUIZ SCREEN -->
+      <div id="quiz-active" class="hidden space-y-5">
+        <!-- Quiz Status Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="quiz-mode-badge" class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase">Practice Mode</span>
+            <span id="quiz-q-counter" class="text-sm font-bold text-slate-800">Question 1 of 15</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="quiz-timer-box" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 font-mono text-sm font-bold flex items-center gap-1.5">
+              <span>⏱</span>
+              <span id="quiz-timer">10:00</span>
+            </div>
+            <button onclick="toggleSound()" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs" title="Toggle Sound">
+              <span class="sound-icon-sync">🔊</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+          <div id="quiz-progress-bar" class="bg-brand-600 h-2 rounded-full transition-all duration-300" style="width: 6.66%;"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <span id="quiz-topic-tag" class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-2.5 py-1 rounded-md">Topic</span>
+          </div>
+          <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h3>
+
+          <!-- Options -->
+          <div id="quiz-options" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Instant Explanation Box (Practice Mode) -->
+          <div id="quiz-explanation-box" class="hidden p-4 rounded-xl border text-sm leading-relaxed">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Quiz Navigation Footer -->
+        <div class="flex items-center justify-between gap-3">
+          <button id="quiz-prev-btn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40">
+            ← Previous
+          </button>
+          <div class="flex gap-2">
+            <button id="quiz-next-btn" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition">
+              Next Question →
+            </button>
+            <button id="quiz-submit-btn" onclick="finishQuiz()" class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+              Submit &amp; View Results
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ RESULTS SCREEN -->
+      <div id="quiz-results" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider">Quiz Completed</span>
+          <h2 class="text-3xl font-extrabold text-slate-900" id="res-score-headline">12 / 15</h2>
+          <p class="text-sm text-slate-600" id="res-feedback-msg"></p>
+
+          <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-2">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs text-slate-500 font-medium">Percentage</div>
+              <div id="res-percent" class="text-xl font-extrabold text-brand-700 mt-0.5">80%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs text-slate-500 font-medium">Correct</div>
+              <div id="res-correct" class="text-xl font-extrabold text-emerald-600 mt-0.5">12</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs text-slate-500 font-medium">Time Taken</div>
+              <div id="res-time" class="text-xl font-extrabold text-slate-800 mt-0.5">02:15</div>
+            </div>
+          </div>
+
+          <div class="pt-3 flex justify-center gap-3">
+            <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition">
+              Retake Quiz
+            </button>
+            <button onclick="switchMainTab('notes')" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+              Review Notes
+            </button>
+          </div>
+        </div>
+
+        <!-- Detailed Answer Review List -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-bold text-slate-900">Detailed Answer Review</h3>
+          <div id="res-review-list" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto py-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span><strong>041325HRM 5203</strong> • Performance &amp; Reward Management — Chapter 3 Study Portal</span>
+      <span>References: Kohli &amp; Deb (2012) • Shields et al. (2015) • Armstrong (2010)</span>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                    -->
+  <!-- =================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA SETS (Phases, Methods, Rating Errors, Flashcards, MCQs)
+    // =========================================================================
+
+    const appraisalPhases = [
+      {
+        step: 1,
+        title: "Establish Performance Standards",
+        short: "Establish Standards",
+        desc: "Define clear, measurable, and realistic performance benchmarks (KPIs, quality targets, and behavioral standards) aligned with the job description and organizational strategy. Standards should follow the SMART framework."
+      },
+      {
+        step: 2,
+        title: "Communicate Expectations",
+        short: "Communicate",
+        desc: "Ensure employees fully understand what is expected of them before the review period begins. Two-way communication is essential so employees can clarify doubts and commit to the standards."
+      },
+      {
+        step: 3,
+        title: "Measure Actual Performance",
+        short: "Measure Actual",
+        desc: "Collect objective data on actual employee outputs and behaviors throughout the review cycle using personal observation, statistical reports, critical incident logs, or digital KPI dashboards."
+      },
+      {
+        step: 4,
+        title: "Compare Actual with Standards",
+        short: "Compare",
+        desc: "Evaluate actual performance against predetermined standards to identify deviations—either positive (exceeding expectations) or negative (performance gaps)—while minimizing rater biases."
+      },
+      {
+        step: 5,
+        title: "Discuss Appraisal & Feedback",
+        short: "Feedback",
+        desc: "Conduct a formal appraisal interview to share ratings, recognize achievements, and discuss areas for improvement constructively. Effective feedback focuses on observable behaviors, not personality."
+      },
+      {
+        step: 6,
+        title: "Initiate Corrective Action",
+        short: "Corrective Action",
+        desc: "Translate appraisal findings into concrete actions: immediate adjustments (coaching, resource allocation) or long-term interventions (training programs, Performance Improvement Plans, or goal recalibration)."
+      }
+    ];
+
+    const appraisalMethods = [
+      {
+        name: "Ranking Method",
+        type: "traditional",
+        summary: "Evaluators rank all employees in a work group from highest (best) to lowest (worst) based on overall performance.",
+        pros: "Simple, fast, and eliminates central tendency bias.",
+        cons: "Difficult with large groups; does not show the magnitude of difference between ranks."
+      },
+      {
+        name: "Paired Comparison",
+        type: "traditional",
+        summary: "Every employee is systematically compared against every other employee in the group, one pair at a time, using the formula N(N-1)/2.",
+        pros: "More systematic and reliable than simple ranking.",
+        cons: "Becomes mathematically tedious and impractical for large departments."
+      },
+      {
+        name: "Forced Distribution",
+        type: "traditional",
+        summary: "Raters must place a predetermined percentage of employees into fixed performance categories (e.g., top 10%, middle 70%, bottom 20%).",
+        pros: "Prevents leniency and central tendency errors; forces differentiation.",
+        cons: "Damages morale and teamwork; unfair if an entire team is high-performing."
+      },
+      {
+        name: "Graphic Rating Scale",
+        type: "traditional",
+        summary: "Lists specific traits or job dimensions (e.g., quality of work, dependability) evaluated on a numerical or descriptive scale (e.g., 1 to 5).",
+        pros: "Standardized, easy to design, and allows quantitative comparison.",
+        cons: "Highly vulnerable to Halo, Horn, Leniency, and Central Tendency errors."
+      },
+      {
+        name: "Checklist / Forced Choice",
+        type: "traditional",
+        summary: "Rater checks 'Yes/No' statements describing employee behavior, or chooses the most/least descriptive statement from pre-weighted blocks.",
+        pros: "Reduces rater bias because HR holds the scoring weights.",
+        cons: "Expensive to develop; provides poor developmental feedback to employees."
+      },
+      {
+        name: "Critical Incident Method",
+        type: "traditional",
+        summary: "Supervisors maintain a continuous log of unusually effective or ineffective job behaviors ('critical incidents') throughout the review period.",
+        pros: "Fact-based, reduces Recency Effect, and provides rich examples for feedback.",
+        cons: "Time-consuming for managers to record; may cause employees to feel micromanaged."
+      },
+      {
+        name: "Essay / Confidential Report (ACR)",
+        type: "traditional",
+        summary: "Supervisor writes a narrative description of the employee's strengths, weaknesses, and potential (widely used in public sector as ACR).",
+        pros: "Flexible and captures unique qualitative nuances.",
+        cons: "Heavily dependent on the rater's writing skill; highly subjective and hard to compare."
+      },
+      {
+        name: "Management by Objectives (MBO)",
+        type: "modern",
+        summary: "Managers and employees collaboratively set specific, measurable goals (Peter Drucker) and evaluate performance based on goal attainment.",
+        pros: "High employee commitment, clear alignment with organizational strategy, objective.",
+        cons: "Overemphasis on quantitative results may ignore teamwork or qualitative behaviors."
+      },
+      {
+        name: "BARS (Behaviorally Anchored Rating Scales)",
+        type: "modern",
+        summary: "Combines Graphic Rating Scales with Critical Incidents by anchoring each numerical rating point with concrete examples of observable job behaviors.",
+        pros: "High accuracy, clear standards, and significantly reduced rater bias.",
+        cons: "Very expensive and time-consuming to develop for every distinct job role."
+      },
+      {
+        name: "360-Degree Appraisal",
+        type: "modern",
+        summary: "Multi-source feedback collected from supervisors, peers, subordinates, customers/clients, and the employee's own self-appraisal.",
+        pros: "Comprehensive, balanced perspective; minimizes single-supervisor bias.",
+        cons: "Complex to administer; risk of collusion or harsh anonymous feedback if trust is low."
+      },
+      {
+        name: "Assessment Centres",
+        type: "modern",
+        summary: "Standardized evaluation using multiple assessors and job simulations (in-basket exercises, role-plays, group discussions) to assess managerial potential.",
+        pros: "High predictive validity for promotions and leadership development.",
+        cons: "Very costly and time-intensive; typically reserved for managerial roles."
+      },
+      {
+        name: "Balanced Scorecard (BSC)",
+        type: "modern",
+        summary: "Developed by Kaplan & Norton; evaluates performance across 4 strategic perspectives: Financial, Customer, Internal Business Processes, and Learning & Growth.",
+        pros: "Links individual/unit performance directly to long-term organizational strategy.",
+        cons: "Requires sophisticated data systems and strong executive alignment."
+      }
+    ];
+
+    const ratingErrors = [
+      {
+        name: "Halo Effect",
+        desc: "Allowing a single standout positive trait or achievement to inflate ratings across all other unrelated performance dimensions.",
+        example: "An employee who gives articulate presentations receives top scores in 'data accuracy' and 'punctuality' despite missing deadlines."
+      },
+      {
+        name: "Horn Effect",
+        desc: "The exact opposite of the Halo Effect: letting one negative trait or single mistake unfairly drag down ratings in all other areas.",
+        example: "A top-performing analyst is rated poorly on 'teamwork' and 'initiative' solely because they dressed casually during a client visit."
+      },
+      {
+        name: "Central Tendency",
+        desc: "Rating almost all employees near the middle (average) of the scale to avoid making tough distinctions or justifying extreme scores.",
+        example: "A manager gives everyone a '3 out of 5' so they don't have to explain low ratings to underperformers or defend high ratings to HR."
+      },
+      {
+        name: "Leniency & Strictness Error",
+        desc: "Consistently rating all employees higher than deserved (Leniency) or harsher than deserved (Strictness), regardless of actual output.",
+        example: "A lenient manager rates everyone 'Outstanding' to be liked; a strict manager believes 'nobody is perfect' and never awards a 5/5."
+      },
+      {
+        name: "Recency Effect",
+        desc: "Basing the entire annual appraisal disproportionately on the employee's most recent few weeks of performance rather than the full year.",
+        example: "An employee who worked exceptionally hard for 10 months makes one minor error in December and receives a poor annual review."
+      },
+      {
+        name: "Contrast Error",
+        desc: "Evaluating an employee by comparing them directly against the immediately preceding employee rather than against objective job standards.",
+        example: "An average performer looks 'poor' simply because their review immediately followed that of the department's star performer."
+      },
+      {
+        name: "Similar-to-Me / Stereotyping Bias",
+        desc: "Favoring employees who share similar backgrounds, alma maters, or personalities, or judging based on group stereotypes.",
+        example: "A manager unconsciously rates a graduate from their own university higher than an equally qualified peer from another institution."
+      }
+    ];
+
+    const flashcardsData = [
+      { cat: "Definition", front: "Performance Appraisal (Kohli & Deb, 2012)", back: "A systematic, formal, and periodic process of evaluating an employee's job-related performance, behaviors, and potential against predetermined standards to guide administrative and developmental decisions." },
+      { cat: "Objectives", front: "Administrative Objectives of PA", back: "Past-focused, evaluative decisions including merit pay, bonuses, promotions, transfers, probation confirmation, termination, and legal defensibility." },
+      { cat: "Objectives", front: "Developmental Objectives of PA", back: "Future-focused growth decisions including Training Needs Analysis (TNA), coaching, constructive feedback, career planning, and employee motivation." },
+      { cat: "Process", front: "6 Phases of Performance Appraisal", back: "1. Establish Standards → 2. Communicate Expectations → 3. Measure Actual Performance → 4. Compare with Standards → 5. Discuss Appraisal/Feedback → 6. Initiate Corrective Action." },
+      { cat: "Modern Method", front: "MBO (Management by Objectives)", back: "A participative method where managers and employees jointly set specific, measurable goals and evaluate performance based on actual goal attainment." },
+      { cat: "Modern Method", front: "BARS (Behaviorally Anchored Rating Scales)", back: "Combines Graphic Rating Scales with Critical Incidents by anchoring each numerical rating point with specific, observable examples of job behavior." },
+      { cat: "Modern Method", front: "360-Degree Appraisal", back: "A multi-rater feedback system gathering performance data from supervisors, peers, subordinates, clients, and the employee's own self-assessment." },
+      { cat: "Modern Method", front: "Balanced Scorecard (BSC)", back: "A strategic performance framework evaluating four perspectives: Financial, Customer, Internal Business Processes, and Learning & Growth." },
+      { cat: "Traditional Method", front: "Critical Incident Method", back: "Supervisors keep a continuous written log of unusually effective or ineffective job behaviors throughout the year, reducing Recency Effect." },
+      { cat: "Rating Error", front: "Halo Effect", back: "Allowing one positive trait or achievement to unfairly inflate ratings across all other unrelated performance dimensions." },
+      { cat: "Rating Error", front: "Horn Effect", back: "Allowing a single negative trait or mistake to unfairly lower ratings across all other unrelated performance areas." },
+      { cat: "Rating Error", front: "Central Tendency Error", back: "The tendency to rate almost all employees near the middle (average) of the scale, avoiding both very high and very low scores." },
+      { cat: "Rating Error", front: "Leniency vs. Strictness Error", back: "Leniency is consistently giving undeservedly high ratings to everyone; Strictness is consistently giving overly harsh, low ratings." },
+      { cat: "Rating Error", front: "Recency Effect", back: "Overweighting an employee's most recent few weeks of performance while forgetting their contributions earlier in the review year." },
+      { cat: "Rating Error", front: "Contrast Error", back: "Judging an employee by comparing them against the previously evaluated employee rather than against objective performance standards." },
+      { cat: "Rating Error", front: "Similar-to-Me / Stereotyping Bias", back: "Unconsciously favoring employees who share the rater's background or traits, or rating based on generalized group stereotypes." }
+    ];
+
+    const mcqQuestions = [
+      {
+        topic: "Definition & Concept",
+        q: "According to Kohli & Deb (2012), how does Performance Appraisal primarily differ from Performance Management?",
+        options: [
+          "Performance Appraisal is a continuous daily process, whereas Performance Management happens once a year.",
+          "Performance Appraisal is a formal, periodic evaluation component within the broader, ongoing Performance Management system.",
+          "Performance Appraisal focuses exclusively on pay, while Performance Management excludes rewards.",
+          "There is no difference; both terms are strictly identical in modern HRM."
+        ],
+        correct: 1,
+        explanation: "Performance Management is an ongoing, strategic, year-round process, whereas Performance Appraisal is the formal, periodic assessment event within that system."
+      },
+      {
+        topic: "Objectives of PA",
+        q: "Which of the following is classified as a DEVELOPMENTAL objective of Performance Appraisal rather than an administrative one?",
+        options: [
+          "Determining annual merit pay increases",
+          "Validating termination decisions for legal defensibility",
+          "Conducting Training Needs Analysis (TNA) and career coaching",
+          "Selecting candidates for lateral transfers or layoffs"
+        ],
+        correct: 2,
+        explanation: "Developmental objectives focus on future employee growth—such as TNA, coaching, and career planning—while pay, transfers, and legal defense are administrative objectives."
+      },
+      {
+        topic: "Phases of PA",
+        q: "In the 6-phase Performance Appraisal process, what should immediately follow 'Establishing Performance Standards'?",
+        options: [
+          "Measuring actual performance",
+          "Communicating expectations clearly to employees",
+          "Initiating corrective action",
+          "Conducting the annual appraisal interview"
+        ],
+        correct: 1,
+        explanation: "Before measuring performance, standards must be clearly communicated (Phase 2) so employees understand what is expected of them."
+      },
+      {
+        topic: "Traditional Methods",
+        q: "If a manager uses the Paired Comparison method to evaluate a team of 6 employees, how many total pairs must be compared using the formula N(N-1)/2?",
+        options: ["12 pairs", "15 pairs", "18 pairs", "30 pairs"],
+        correct: 1,
+        explanation: "Using N(N-1)/2 with N = 6: 6 × (6 - 1) / 2 = 30 / 2 = 15 pairs."
+      },
+      {
+        topic: "Traditional Methods",
+        q: "Which traditional appraisal method requires raters to place a fixed percentage of employees into predetermined categories (e.g., top 10%, middle 70%, bottom 20%)?",
+        options: [
+          "Graphic Rating Scale",
+          "Critical Incident Method",
+          "Forced Distribution Method",
+          "Essay / Confidential Report"
+        ],
+        correct: 2,
+        explanation: "Forced Distribution forces raters to assign employees into preset percentages (often resembling a bell curve) to combat leniency and central tendency."
+      },
+      {
+        topic: "Modern Methods",
+        q: "Which modern appraisal method combines the Graphic Rating Scale with the Critical Incident Method by using concrete behavioral examples to define each scale point?",
+        options: [
+          "Management by Objectives (MBO)",
+          "Behaviorally Anchored Rating Scales (BARS)",
+          "Assessment Centres",
+          "Balanced Scorecard (BSC)"
+        ],
+        correct: 1,
+        explanation: "BARS anchors numerical rating points with specific, observable job behaviors derived from critical incidents, significantly reducing subjectivity."
+      },
+      {
+        topic: "Modern Methods",
+        q: "In Kaplan & Norton's Balanced Scorecard (BSC), which four perspectives are used to evaluate performance?",
+        options: [
+          "Financial, Customer, Internal Business Processes, and Learning & Growth",
+          "Financial, Marketing, Production, and Human Resources",
+          "Traits, Behaviors, Outputs, and Potential",
+          "Self, Peers, Subordinates, and Supervisors"
+        ],
+        correct: 0,
+        explanation: "The Balanced Scorecard integrates four strategic perspectives: Financial, Customer, Internal Business Processes, and Learning & Growth."
+      },
+      {
+        topic: "Modern Methods",
+        q: "What is the primary advantage of a 360-Degree Appraisal over traditional top-down appraisal?",
+        options: [
+          "It is the fastest and least expensive method to administer.",
+          "It eliminates the need for any written documentation.",
+          "It provides a comprehensive, multi-source view that minimizes single-supervisor bias.",
+          "It guarantees 100% objectivity without requiring rater training."
+        ],
+        correct: 2,
+        explanation: "By gathering feedback from supervisors, peers, subordinates, clients, and self, 360-Degree Appraisal reduces the bias inherent in relying on a single rater."
+      },
+      {
+        topic: "Rating Errors",
+        q: "A sales representative has an exceptionally charming personality. Because of this one trait, her manager gives her 5/5 in 'CRM data entry' and 'expense reporting' despite frequent errors. Which rating error is this?",
+        options: ["Horn Effect", "Halo Effect", "Contrast Error", "Recency Effect"],
+        correct: 1,
+        explanation: "The Halo Effect occurs when one positive characteristic unfairly inflates ratings across all other unrelated performance dimensions."
+      },
+      {
+        topic: "Rating Errors",
+        q: "An employee performed brilliantly from January to October, but made a noticeable mistake in November. The manager gives him a low annual rating based mainly on November. This illustrates:",
+        options: ["Central Tendency", "Strictness Error", "Recency Effect", "Similar-to-Me Bias"],
+        correct: 2,
+        explanation: "The Recency Effect happens when raters place disproportionate weight on recent events rather than evaluating the entire review period."
+      },
+      {
+        topic: "Rating Errors",
+        q: "Which appraisal method is specifically most effective at counteracting the Recency Effect?",
+        options: [
+          "Simple Ranking Method",
+          "Critical Incident Method",
+          "Forced Choice Method",
+          "Graphic Rating Scale"
+        ],
+        correct: 1,
+        explanation: "Maintaining a Critical Incident log throughout the year provides documented evidence of performance across all months, preventing reliance on recent memory."
+      },
+      {
+        topic: "Rating Errors",
+        q: "When a manager rates an average employee as 'Below Expectations' simply because their review immediately followed the department's top star performer, the manager has committed:",
+        options: ["Contrast Error", "Horn Effect", "Leniency Error", "Central Tendency"],
+        correct: 0,
+        explanation: "Contrast Error occurs when an employee is judged relative to the previously evaluated colleague rather than against objective job standards."
+      },
+      {
+        topic: "Rating Errors",
+        q: "A supervisor avoids giving any employee a '1' or a '5' on a 5-point scale, rating nearly everyone a '3' to avoid conflict. This is known as:",
+        options: ["Leniency Error", "Strictness Error", "Central Tendency Error", "Stereotyping Bias"],
+        correct: 2,
+        explanation: "Central Tendency is the clustering of all ratings around the midpoint/average of the scale, failing to differentiate between high and low performers."
+      },
+      {
+        topic: "Arguments Against PA (CLO 4)",
+        q: "Which of the following is a widely cited argument AGAINST traditional Performance Appraisal systems?",
+        options: [
+          "They always lead to excessive salary inflation.",
+          "Forced rankings can undermine teamwork and foster unhealthy internal competition.",
+          "They completely eliminate the need for HR departments.",
+          "They focus too much on employee coaching and ignore results."
+        ],
+        correct: 1,
+        explanation: "Critics argue that individual-focused rankings and forced distributions pit colleagues against each other, harming collaboration and team morale."
+      },
+      {
+        topic: "HR Usage Mistakes (CLO 4)",
+        q: "Which of the following represents a major usage mistake commonly made by HR departments in managing Performance Appraisals?",
+        options: [
+          "Aligning appraisal criteria with job descriptions",
+          "Training managers to recognize and minimize rating biases",
+          "Collecting completed appraisal forms and filing them away without linking them to training or rewards",
+          "Involving employees in setting measurable performance goals"
+        ],
+        correct: 2,
+        explanation: "A classic HR mistake is treating appraisal as a bureaucratic paperwork exercise with no follow-up linkage to development, coaching, or reward systems."
+      }
+    ];
+
+    // =========================================================================
+    // 2. TAB NAVIGATION & ACCORDION LOGIC
+    // =========================================================================
+    function switchMainTab(tabName) {
+      ['notes', 'flashcards', 'quiz'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`nav-${t}`);
+        btn.classList.remove('bg-white', 'text-brand-700', 'shadow-sm');
+        btn.classList.add('text-slate-600');
+      });
+
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      activeBtn.classList.add('bg-white', 'text-brand-700', 'shadow-sm');
+      activeBtn.classList.remove('text-slate-600');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAccordion(id) {
+      const item = document.getElementById(id);
+      const body = item.querySelector('.accordion-body');
+      const icon = item.querySelector('.accordion-icon');
+      const isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      } else {
+        body.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    function toggleAllAccordions(expand) {
+      document.querySelectorAll('.accordion-item').forEach(item => {
+        const body = item.querySelector('.accordion-body');
+        const icon = item.querySelector('.accordion-icon');
+        if (expand) {
+          body.classList.remove('hidden');
+          icon.classList.add('rotate-180');
+        } else {
+          body.classList.add('hidden');
+          icon.classList.remove('rotate-180');
+        }
+      });
+    }
+
+    function jumpToSection(id) {
+      const item = document.getElementById(id);
+      const body = item.querySelector('.accordion-body');
+      const icon = item.querySelector('.accordion-icon');
+      body.classList.remove('hidden');
+      icon.classList.add('rotate-180');
+      item.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function highlightObjective(type) {
+      const adminCard = document.getElementById('obj-admin');
+      const devCard = document.getElementById('obj-dev');
+      if (type === 'admin') {
+        adminCard.classList.add('ring-2', 'ring-indigo-500');
+        devCard.classList.remove('ring-2', 'ring-emerald-500');
+      } else {
+        devCard.classList.add('ring-2', 'ring-emerald-500');
+        adminCard.classList.remove('ring-2', 'ring-indigo-500');
+      }
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE 6-PHASE STEPPER
+    // =========================================================================
+    let currentPhaseIdx = 0;
+
+    function renderPhaseStepper() {
+      const btnContainer = document.getElementById('stepper-buttons');
+      btnContainer.innerHTML = appraisalPhases.map((p, idx) => {
+        const active = idx === currentPhaseIdx;
+        return `
+          <button onclick="setPhaseStep(${idx})" class="p-3 rounded-xl text-left border transition-all ${
+            active
+              ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+              : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50/40'
+          }">
+            <div class="text-[11px] font-bold uppercase ${active ? 'text-brand-100' : 'text-slate-400'}">Phase ${p.step}</div>
+            <div class="text-xs font-bold mt-0.5 leading-snug">${p.short}</div>
+          </button>
+        `;
+      }).join('');
+
+      const activePhase = appraisalPhases[currentPhaseIdx];
+      document.getElementById('stepper-detail').innerHTML = `
+        <div class="flex items-center gap-3 mb-2">
+          <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold">Phase ${activePhase.step} of 6</span>
+          <h4 class="text-lg font-bold text-slate-900">${activePhase.title}</h4>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${activePhase.desc}</p>
+      `;
+      document.getElementById('stepper-counter').textContent = `Phase ${activePhase.step} of 6`;
+    }
+
+    function setPhaseStep(idx) {
+      currentPhaseIdx = idx;
+      renderPhaseStepper();
+    }
+
+    function changePhaseStep(delta) {
+      currentPhaseIdx = (currentPhaseIdx + delta + appraisalPhases.length) % appraisalPhases.length;
+      renderPhaseStepper();
+    }
+
+    // =========================================================================
+    // 4. METHODS FILTER & RATING ERRORS CARDS
+    // =========================================================================
+    function filterMethods(filter) {
+      ['all', 'traditional', 'modern'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (f === filter) {
+          btn.classList.add('bg-white', 'text-brand-700', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-white', 'text-brand-700', 'shadow-sm');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      const list = filter === 'all' ? appraisalMethods : appraisalMethods.filter(m => m.type === filter);
+      const grid = document.getElementById('methods-grid');
+      grid.innerHTML = list.map(m => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:shadow-md transition flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h5 class="font-bold text-slate-900 text-sm">${m.name}</h5>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase shrink-0 ${
+                m.type === 'modern'
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : 'bg-amber-100 text-amber-800'
+              }">${m.type}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${m.summary}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-200/70 space-y-1 text-[11px]">
+            <p class="text-emerald-700"><strong>+ Pro:</strong> ${m.pros}</p>
+            <p class="text-rose-700"><strong>− Con:</strong> ${m.cons}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRatingErrors() {
+      const grid = document.getElementById('errors-grid');
+      grid.innerHTML = ratingErrors.map((err, idx) => `
+        <div onclick="toggleErrorExample(${idx})" class="cursor-pointer p-4 rounded-xl border border-slate-200 bg-white hover:border-brand-400 hover:shadow-md transition space-y-2">
+          <div class="flex items-center justify-between">
+            <h5 class="font-bold text-slate-900 text-sm">${idx + 1}. ${err.name}</h5>
+            <span class="text-[11px] font-semibold text-brand-600">Example ▾</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${err.desc}</p>
+          <div id="err-ex-${idx}" class="hidden mt-2 p-3 rounded-lg bg-brand-50 border border-brand-100 text-xs text-brand-900 leading-relaxed">
+            <strong>Workplace Example:</strong> ${err.example}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleErrorExample(idx) {
+      const el = document.getElementById(`err-ex-${idx}`);
+      el.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE FLASHCARDS
+    // =========================================================================
+    let fcDeck = [...flashcardsData];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function renderFlashcard() {
+      const card = fcDeck[fcIndex];
+      const inner = document.getElementById('fc-inner');
+      fcFlipped = false;
+      inner.classList.remove('rotate-y-180');
+
+      document.getElementById('fc-category').textContent = card.cat;
+      document.getElementById('fc-category-back').textContent = card.cat;
+      document.getElementById('fc-front').textContent = card.front;
+      document.getElementById('fc-back').textContent = card.back;
+      document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+      document.getElementById('fc-progress').style.width = `${((fcIndex + 1) / fcDeck.length) * 100}%`;
+    }
+
+    function flipCard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-inner').classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    function nextCard() {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    // Keyboard shortcuts for Flashcards
+    document.addEventListener('keydown', (e) => {
+      const fcTabVisible = !document.getElementById('tab-flashcards').classList.contains('hidden');
+      if (!fcTabVisible) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    // =========================================================================
+    // 6. WEB AUDIO API SOUND EFFECTS (No External Files)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      return audioCtx;
+    }
+
+    function playChime(isCorrect) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume();
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        if (isCorrect) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(190, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        }
+      } catch (e) {
+        // Ignore audio errors gracefully
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-icon').textContent = icon;
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Sound: ON' : 'Sound: OFF';
+      document.querySelectorAll('.sound-icon-sync').forEach(el => el.textContent = icon);
+    }
+
+    // =========================================================================
+    // 7. INTERACTIVE MCQ QUIZ PORTAL
+    // =========================================================================
+    let quizMode = 'practice'; // 'practice' or 'exam'
+    let quizIdx = 0;
+    let userAnswers = [];
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    const EXAM_DURATION_SEC = 600; // 10 minutes
+
+    function selectQuizMode(mode) {
+      quizMode = mode;
+      const pCard = document.getElementById('mode-card-practice');
+      const eCard = document.getElementById('mode-card-exam');
+      if (mode === 'practice') {
+        pCard.classList.add('border-brand-600', 'bg-brand-50/40');
+        pCard.classList.remove('border-slate-200', 'bg-white');
+        eCard.classList.remove('border-brand-600', 'bg-brand-50/40');
+        eCard.classList.add('border-slate-200', 'bg-white');
+      } else {
+        eCard.classList.add('border-brand-600', 'bg-brand-50/40');
+        eCard.classList.remove('border-slate-200', 'bg-white');
+        pCard.classList.remove('border-brand-600', 'bg-brand-50/40');
+        pCard.classList.add('border-slate-200', 'bg-white');
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startQuiz() {
+      quizIdx = 0;
+      userAnswers = new Array(mcqQuestions.length).fill(null);
+      secondsElapsed = 0;
+
+      document.getElementById('quiz-start').classList.add('hidden');
+      document.getElementById('quiz-results').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+
+      const badge = document.getElementById('quiz-mode-badge');
+      badge.textContent = quizMode === 'practice' ? 'Practice Mode' : 'Exam Mode';
+
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        updateTimerDisplay();
+        if (quizMode === 'exam' && secondsElapsed >= EXAM_DURATION_SEC) {
+          finishQuiz();
+        }
+      }, 1000);
+
+      renderQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const timerEl = document.getElementById('quiz-timer');
+      const timerBox = document.getElementById('quiz-timer-box');
+      if (quizMode === 'exam') {
+        const remaining = Math.max(0, EXAM_DURATION_SEC - secondsElapsed);
+        timerEl.textContent = formatTime(remaining);
+        if (remaining <= 60) {
+          timerBox.classList.add('bg-rose-100', 'text-rose-700');
+          timerBox.classList.remove('bg-slate-100', 'text-slate-800');
+        } else {
+          timerBox.classList.remove('bg-rose-100', 'text-rose-700');
+          timerBox.classList.add('bg-slate-100', 'text-slate-800');
+        }
+      } else {
+        timerEl.textContent = formatTime(secondsElapsed);
+        timerBox.classList.remove('bg-rose-100', 'text-rose-700');
+        timerBox.classList.add('bg-slate-100', 'text-slate-800');
+      }
+    }
+
+    function renderQuestion() {
+      const item = mcqQuestions[quizIdx];
+      const chosen = userAnswers[quizIdx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('quiz-q-counter').textContent = `Question ${quizIdx + 1} of ${mcqQuestions.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((quizIdx + 1) / mcqQuestions.length) * 100}%`;
+      document.getElementById('quiz-topic-tag').textContent = item.topic;
+      document.getElementById('quiz-question-text').textContent = `${quizIdx + 1}. ${item.q}`;
+
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = item.options.map((opt, idx) => {
+        let style = 'border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/30 text-slate-800';
+        const isLockedPractice = quizMode === 'practice' && chosen !== null;
+
+        if (isLockedPractice) {
+          if (idx === item.correct) {
+            style = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+          } else if (idx === chosen && chosen !== item.correct) {
+            style = 'border-rose-500 bg-rose-50 text-rose-900 font-semibold';
+          } else {
+            style = 'border-slate-200 bg-slate-50 text-slate-500 opacity-75';
+          }
+        } else if (quizMode === 'exam' && chosen === idx) {
+          style = 'border-brand-600 bg-brand-50 text-brand-900 font-semibold ring-1 ring-brand-600';
+        }
+
+        return `
+          <button onclick="selectOption(${idx})" ${isLockedPractice ? 'disabled' : ''} class="w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3 ${style}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
+              (isLockedPractice && idx === item.correct) ? 'bg-emerald-600 text-white' :
+              (isLockedPractice && idx === chosen && chosen !== item.correct) ? 'bg-rose-600 text-white' :
+              (quizMode === 'exam' && chosen === idx) ? 'bg-brand-600 text-white' :
+              'bg-slate-100 text-slate-600'
+            }">${letters[idx]}</span>
+            <span class="text-sm sm:text-base leading-snug pt-0.5">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Explanation box (Practice Mode only when answered)
+      const expBox = document.getElementById('quiz-explanation-box');
+      if (quizMode === 'practice' && chosen !== null) {
+        const isRight = chosen === item.correct;
+        expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+        if (isRight) {
+          expBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        } else {
+          expBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+        }
+        expBox.innerHTML = `
+          <div class="font-bold mb-1">${isRight ? '✓ Correct!' : '✕ Incorrect'}</div>
+          <div>${item.explanation}</div>
+        `;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Navigation buttons
+      document.getElementById('quiz-prev-btn').disabled = quizIdx === 0;
+      const isLast = quizIdx === mcqQuestions.length - 1;
+      document.getElementById('quiz-next-btn').classList.toggle('hidden', isLast);
+      document.getElementById('quiz-submit-btn').classList.toggle('hidden', !isLast);
+    }
+
+    function selectOption(optIdx) {
+      if (quizMode === 'practice' && userAnswers[quizIdx] !== null) return;
+      userAnswers[quizIdx] = optIdx;
+      if (quizMode === 'practice') {
+        playChime(optIdx === mcqQuestions[quizIdx].correct);
+      }
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (quizIdx < mcqQuestions.length - 1) {
+        quizIdx++;
+        renderQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (quizIdx > 0) {
+        quizIdx--;
+        renderQuestion();
+      }
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-results').classList.remove('hidden');
+
+      let correctCount = 0;
+      mcqQuestions.forEach((q, i) => {
+        if (userAnswers[i] === q.correct) correctCount++;
+      });
+
+      const pct = Math.round((correctCount / mcqQuestions.length) * 100);
+      document.getElementById('res-score-headline').textContent = `${correctCount} / ${mcqQuestions.length}`;
+      document.getElementById('res-percent').textContent = `${pct}%`;
+      document.getElementById('res-correct').textContent = correctCount;
+      document.getElementById('res-time').textContent = formatTime(secondsElapsed);
+
+      let msg = "Keep reviewing the Interactive Notes and Flashcards to master Chapter 3!";
+      if (pct >= 85) msg = "Outstanding! You have exam-ready mastery of Chapter 3: Performance Appraisal.";
+      else if (pct >= 70) msg = "Great job! Review the missed explanations below to aim for 100%.";
+      document.getElementById('res-feedback-msg').textContent = msg;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const reviewList = document.getElementById('res-review-list');
+      reviewList.innerHTML = mcqQuestions.map((q, i) => {
+        const uAns = userAnswers[i];
+        const isCorrect = uAns === q.correct;
+        return `
+          <div class="bg-white rounded-2xl border ${isCorrect ? 'border-emerald-200' : 'border-rose-200'} p-5 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase text-slate-500">Q${i + 1} • ${q.topic}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${isCorrect ? 'Correct' : (uAns === null ? 'Unanswered' : 'Incorrect')}
+              </span>
+            </div>
+            <p class="font-bold text-slate-900 text-sm sm:text-base">${q.q}</p>
+            <div class="text-xs sm:text-sm space-y-1 pt-1">
+              <p class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                <strong>Your Answer:</strong> ${uAns !== null ? `${letters[uAns]}. ${q.options[uAns]}` : 'No answer selected'}
+              </p>
+              ${!isCorrect ? `<p class="text-emerald-700"><strong>Correct Answer:</strong> ${letters[q.correct]}. ${q.options[q.correct]}</p>` : ''}
+              <p class="text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100 mt-2">
+                <strong>Explanation:</strong> ${q.explanation}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      clearInterval(timerInterval);
+      document.getElementById('quiz-results').classList.add('hidden');
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-start').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPhaseStepper();
+      filterMethods('all');
+      renderRatingErrors();
+      renderFlashcard();
+    });
+  </script>
+</body>
+</html>
